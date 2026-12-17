@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.3";
+  const VERSAO_APP = "1.0.4";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -16,6 +16,7 @@
       n112: "Ligar 112", nUrg: "Urgência hoje", nMed: "Falar com o médico em breve",
       aviso: "Informação educativa, baseada em diretrizes clínicas e evidência científica. Não faz diagnósticos, não é um dispositivo médico e não substitui o cardiologista, o médico de família ou uma consulta. Nunca altere nem pare medicamentos sem falar com o seu médico.",
       desenvolvido: "Desenvolvido por João Martins",
+      direitos: "© 2026 João Martins. Todos os direitos reservados.",
       sobre: "Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
       privacidade: "Política de privacidade", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
       instTitulo: "Instale a app no telemóvel", instBotao: "Instalar app", instFechar: "Agora não",
@@ -53,6 +54,7 @@
       n112: "Call emergency services", nUrg: "Emergency department today", nMed: "See your doctor soon",
       aviso: "Educational information based on clinical guidelines and scientific evidence. It does not diagnose, is not a medical device and does not replace your cardiologist, GP or a consultation. Never change or stop medicines without talking to your doctor.",
       desenvolvido: "Developed by João Martins",
+      direitos: "© 2026 João Martins. All rights reserved.",
       sobre: "Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
       privacidade: "Privacy policy", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
       instTitulo: "Install the app on your phone", instBotao: "Install app", instFechar: "Not now",
@@ -316,6 +318,7 @@
     document.getElementById("rodape").innerHTML = `
       <div class="rodape-marca"><img src="icons/logo-emblema.png" alt="" width="40" height="40"><strong>omeucoração</strong></div>
       <p class="desenvolvido">${x.desenvolvido}</p>
+      <p>${x.direitos}</p>
       <p>${x.sobre}</p>
       <p><a href="privacidade.html#${idioma}">${x.privacidade}</a> · v${VERSAO_APP}</p>`;
 
