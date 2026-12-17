@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.0";
+  const VERSAO_APP = "1.0.1";
   const UI = {
     pt: {
       marca: "Osteopata João Martins", app: "omeucoração",
@@ -15,7 +15,8 @@
       fontes: "Fontes",
       n112: "Ligar 112", nUrg: "Urgência hoje", nMed: "Falar com o médico em breve",
       aviso: "Informação educativa, baseada em diretrizes clínicas e evidência científica. Não faz diagnósticos, não é um dispositivo médico e não substitui o cardiologista, o médico de família ou uma consulta. Nunca altere nem pare medicamentos sem falar com o seu médico.",
-      sobre: "Criado por João Martins, osteopata. Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
+      por: "Por João Martins, Osteopata", desenvolvido: "Desenvolvido por João Martins, Osteopata",
+      sobre: "Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
       privacidade: "Política de privacidade", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
       instTitulo: "Instale a app no telemóvel", instBotao: "Instalar app", instFechar: "Agora não",
       instAndroid: "Toque em “Instalar app”. A app fica no ecrã principal e funciona sem internet.",
@@ -51,7 +52,8 @@
       fontes: "Sources",
       n112: "Call emergency services", nUrg: "Emergency department today", nMed: "See your doctor soon",
       aviso: "Educational information based on clinical guidelines and scientific evidence. It does not diagnose, is not a medical device and does not replace your cardiologist, GP or a consultation. Never change or stop medicines without talking to your doctor.",
-      sobre: "Created by João Martins, osteopath. Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
+      por: "By João Martins, Osteopath", desenvolvido: "Developed by João Martins, Osteopath",
+      sobre: "Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
       privacidade: "Privacy policy", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
       instTitulo: "Install the app on your phone", instBotao: "Install app", instFechar: "Not now",
       instAndroid: "Tap “Install app”. The app goes on your home screen and works offline.",
@@ -293,14 +295,14 @@
   function desenhar(manterFoco) {
     const x = u();
     document.documentElement.lang = idioma === "pt" ? "pt-PT" : "en";
-    document.title = `${x.app} · ${x.marca}`;
+    document.title = `${x.marca} · ${x.app}`;
     document.getElementById("nome-marca").textContent = x.marca;
     document.getElementById("nome-app").textContent = x.app;
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
 
     vista.innerHTML = `
       ${cartaoInstalar()}
-      ${vistaAtual === "guia" ? `<section class="abertura"><h1>${x.titulo}</h1><p>${x.intro}</p></section>` : ""}
+      ${vistaAtual === "guia" ? `<section class="abertura"><h1>${x.titulo}</h1><p class="assinatura">${x.por}</p><p>${x.intro}</p></section>` : ""}
       <section class="faixa-urgencia" aria-label="${x.emergencia}">
         <a class="btn b112" href="tel:112">${x.ligar112}</a>
         <a class="btn bsns" href="tel:808242424">${x.sns} · ${x.numSns}</a>
@@ -314,6 +316,7 @@
 
     document.getElementById("rodape").innerHTML = `
       <div class="rodape-marca"><img src="icons/logo-emblema.png" alt="" width="40" height="40"><div><strong>omeucoração</strong><br>${esc(x.marca)}</div></div>
+      <p class="desenvolvido">${x.desenvolvido}</p>
       <p>${x.sobre}</p>
       <p><a href="privacidade.html#${idioma}">${x.privacidade}</a> · v${VERSAO_APP}</p>`;
 
