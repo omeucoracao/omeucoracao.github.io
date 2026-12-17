@@ -1,0 +1,394 @@
+(function () {
+  "use strict";
+
+  const VERSAO_APP = "1.0.0";
+  const UI = {
+    pt: {
+      marca: "Osteopata João Martins", app: "omeucoração",
+      titulo: "O seu coração, com base na ciência",
+      intro: "Prevenção do enfarte e cuidados depois de um enfarte, stent ou bypass: sintomas, medicamentos, alimentação, álcool, tabaco, suplementos, exercício e análises. Com base nas diretrizes das sociedades europeia (ESC) e americanas (ACC/AHA) de cardiologia e nos melhores estudos.",
+      emergencia: "Emergência", ligar112: "Ligar 112", sns: "SNS 24", numSns: "808 24 24 24",
+      tabGuia: "Perguntas", tabMetas: "As minhas análises",
+      pesquisa: "Pesquisar", placeholder: "Escreva, por exemplo: dor no peito, sal, ómega-3, LDL…",
+      perfil: "Para quem", todosPerfis: "Todos", temas: "Temas", todos: "Todos",
+      semResultados: "Não encontrámos respostas para esta pesquisa. Experimente outras palavras ou veja os temas. Em caso de dúvida, fale com o seu médico ou ligue SNS 24 (808 24 24 24).",
+      fontes: "Fontes",
+      n112: "Ligar 112", nUrg: "Urgência hoje", nMed: "Falar com o médico em breve",
+      aviso: "Informação educativa, baseada em diretrizes clínicas e evidência científica. Não faz diagnósticos, não é um dispositivo médico e não substitui o cardiologista, o médico de família ou uma consulta. Nunca altere nem pare medicamentos sem falar com o seu médico.",
+      sobre: "Criado por João Martins, osteopata. Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
+      privacidade: "Política de privacidade", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
+      instTitulo: "Instale a app no telemóvel", instBotao: "Instalar app", instFechar: "Agora não",
+      instAndroid: "Toque em “Instalar app”. A app fica no ecrã principal e funciona sem internet.",
+      instAndroidManual: "No Chrome, toque no menu ⋮ (canto superior direito) e escolha “Instalar app” ou “Adicionar ao ecrã principal”.",
+      instIos: "No Safari, toque no botão Partilhar (o quadrado com a seta para cima) e escolha “Adicionar ao ecrã principal”.",
+      instIosOutro: "No iPhone, a instalação só funciona no Safari. Copie o endereço e abra-o no Safari.",
+      instEmbutido: "Abriu esta página dentro de outra app (por exemplo o WhatsApp), que não permite instalar. Toque no menu ⋮ ou … e escolha “Abrir no Chrome” ou “Abrir no Safari”.",
+      copiar: "Copiar endereço", copiado: "Endereço copiado",
+      // Metas
+      metasTitulo: "As minhas análises e metas",
+      metasIntro: "Escreva os valores das suas últimas análises e medições para os comparar com as metas recomendadas. Os valores ficam guardados apenas neste telemóvel e não são enviados para lado nenhum. As metas finais são sempre definidas pelo seu médico.",
+      risco: "O meu risco cardiovascular",
+      riscos: { mto: "Muito alto: já tive enfarte, stent, bypass, AVC ou doença arterial; ou diabetes com lesão de órgão", alto: "Alto", mod: "Moderado", baixo: "Baixo" },
+      riscoAjuda: "Se não sabe, pergunte ao seu médico. Depois de enfarte, stent ou bypass, o risco é sempre muito alto.",
+      sexo: "Sexo", homem: "Homem", mulher: "Mulher", diabetes: "Tenho diabetes", altura: "Altura (cm)",
+      valor: "Valor", data: "Data", guardar: "Guardar", apagar: "Apagar", historico: "Registos anteriores",
+      meta: "Meta", naMeta: "Na meta", foraMeta: "Acima da meta", abaixoMeta: "Abaixo do desejável", semMeta: "Sem meta definida",
+      semValor: "Ainda sem registos", saberMais: "Saber mais", imprimir: "Imprimir ou guardar em PDF",
+      apagarTudo: "Apagar todos os registos", confirmarApagar: "Toque de novo para confirmar",
+      notaLdl2: "Se teve um segundo evento em menos de 2 anos, o médico pode propor menos de 40 mg/dL.",
+      grupoLip: "Colesterol e gorduras", grupoPa: "Tensão arterial", grupoGlic: "Açúcar no sangue", grupoCorpo: "Peso e cintura", grupoRim: "Rins e inflamação",
+      atualizado: "Guardado"
+    },
+    en: {
+      marca: "João Martins, Osteopath", app: "omeucoração · my heart",
+      titulo: "Your heart, guided by science",
+      intro: "Heart attack prevention and care after a heart attack, stent or bypass: symptoms, medicines, food, alcohol, smoking, supplements, exercise and blood tests. Based on European (ESC) and American (ACC/AHA) cardiology guidelines and the best studies.",
+      emergencia: "Emergency", ligar112: "Call 112", sns: "Health advice", numSns: "SNS 24 (Portugal) 808 24 24 24",
+      tabGuia: "Questions", tabMetas: "My test results",
+      pesquisa: "Search", placeholder: "Type, for example: chest pain, salt, omega-3, LDL…",
+      perfil: "For whom", todosPerfis: "Everyone", temas: "Topics", todos: "All",
+      semResultados: "We could not find answers for this search. Try other words or browse the topics. If in doubt, talk to your doctor or call your local health advice line.",
+      fontes: "Sources",
+      n112: "Call emergency services", nUrg: "Emergency department today", nMed: "See your doctor soon",
+      aviso: "Educational information based on clinical guidelines and scientific evidence. It does not diagnose, is not a medical device and does not replace your cardiologist, GP or a consultation. Never change or stop medicines without talking to your doctor.",
+      sobre: "Created by João Martins, osteopath. Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
+      privacidade: "Privacy policy", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
+      instTitulo: "Install the app on your phone", instBotao: "Install app", instFechar: "Not now",
+      instAndroid: "Tap “Install app”. The app goes on your home screen and works offline.",
+      instAndroidManual: "In Chrome, tap the ⋮ menu (top right) and choose “Install app” or “Add to Home screen”.",
+      instIos: "In Safari, tap the Share button (the square with an arrow pointing up) and choose “Add to Home Screen”.",
+      instIosOutro: "On iPhone, installing only works in Safari. Copy the address and open it in Safari.",
+      instEmbutido: "You opened this page inside another app (for example WhatsApp), which cannot install apps. Tap the ⋮ or … menu and choose “Open in Chrome” or “Open in Safari”.",
+      copiar: "Copy address", copiado: "Address copied",
+      metasTitulo: "My test results and targets",
+      metasIntro: "Enter the values from your latest tests and measurements to compare them with the recommended targets. Values are stored only on this phone and are never sent anywhere. Your doctor always sets your final targets.",
+      risco: "My cardiovascular risk",
+      riscos: { mto: "Very high: I've had a heart attack, stent, bypass, stroke or arterial disease; or diabetes with organ damage", alto: "High", mod: "Moderate", baixo: "Low" },
+      riscoAjuda: "If you don't know, ask your doctor. After a heart attack, stent or bypass, risk is always very high.",
+      sexo: "Sex", homem: "Male", mulher: "Female", diabetes: "I have diabetes", altura: "Height (cm)",
+      valor: "Value", data: "Date", guardar: "Save", apagar: "Delete", historico: "Previous entries",
+      meta: "Target", naMeta: "On target", foraMeta: "Above target", abaixoMeta: "Below desirable", semMeta: "No set target",
+      semValor: "No entries yet", saberMais: "Learn more", imprimir: "Print or save as PDF",
+      apagarTudo: "Delete all entries", confirmarApagar: "Tap again to confirm",
+      notaLdl2: "If you had a second event within 2 years, your doctor may suggest below 40 mg/dL.",
+      grupoLip: "Cholesterol and fats", grupoPa: "Blood pressure", grupoGlic: "Blood sugar", grupoCorpo: "Weight and waist", grupoRim: "Kidneys and inflammation",
+      atualizado: "Saved"
+    }
+  };
+
+  // ---------- Marcadores e metas (ESC 2019/2025, ESC 2024 HTA, ESC 2021, ESC 2026 DRC) ----------
+  // lt: valor deve ser menor que; ge: maior ou igual a. Função recebe as definições (risco, sexo, diabetes).
+  const MARCADORES = [
+    { id: "ldl", g: "grupoLip", pt: "Colesterol LDL", en: "LDL cholesterol", un: "mg/dL", art: "ldl-meta",
+      lt: (s) => ({ mto: 55, alto: 70, mod: 100, baixo: 116 }[s.risco]), nota: (s) => s.risco === "mto" ? "notaLdl2" : null },
+    { id: "naohdl", g: "grupoLip", pt: "Colesterol não-HDL", en: "Non-HDL cholesterol", un: "mg/dL", art: "naohdl-apob",
+      lt: (s) => ({ mto: 85, alto: 100, mod: 130, baixo: null }[s.risco]) },
+    { id: "apob", g: "grupoLip", pt: "Apolipoproteína B", en: "Apolipoprotein B", un: "mg/dL", art: "naohdl-apob",
+      lt: (s) => ({ mto: 65, alto: 80, mod: 100, baixo: null }[s.risco]) },
+    { id: "tg", g: "grupoLip", pt: "Triglicéridos", en: "Triglycerides", un: "mg/dL", art: "trigliceridos", lt: () => 150 },
+    { id: "hdl", g: "grupoLip", pt: "Colesterol HDL (não é meta)", en: "HDL cholesterol (not a target)", un: "mg/dL", art: "hdl",
+      ge: (s) => (s.sexo === "f" ? 50 : 40) },
+    { id: "lpa", g: "grupoLip", pt: "Lipoproteína(a) (uma vez na vida)", en: "Lipoprotein(a) (once in a lifetime)", un: "mg/dL", art: "lpa", lt: () => 50 },
+    { id: "pas", g: "grupoPa", pt: "Tensão sistólica (máxima)", en: "Systolic pressure (top)", un: "mmHg", art: "tensao-meta", lt: () => 130, txt: "120–129" },
+    { id: "pad", g: "grupoPa", pt: "Tensão diastólica (mínima)", en: "Diastolic pressure (bottom)", un: "mmHg", art: "tensao-meta", lt: () => 80, txt: "70–79" },
+    { id: "glic", g: "grupoGlic", pt: "Glicose em jejum", en: "Fasting glucose", un: "mg/dL", art: "glicose", lt: (s) => (s.diabetes ? null : 100) },
+    { id: "hba1c", g: "grupoGlic", pt: "Hemoglobina glicada (HbA1c)", en: "Glycated haemoglobin (HbA1c)", un: "%", art: "glicose", lt: (s) => (s.diabetes ? 7 : 5.7) },
+    { id: "peso", g: "grupoCorpo", pt: "Peso", en: "Weight", un: "kg", art: "peso", imc: true },
+    { id: "cintura", g: "grupoCorpo", pt: "Perímetro da cintura", en: "Waist circumference", un: "cm", art: "cintura", lt: (s) => (s.sexo === "f" ? 80 : 94) },
+    { id: "tfg", g: "grupoRim", pt: "Filtração renal (TFG)", en: "Kidney filtration (eGFR)", un: "mL/min/1,73 m²", art: "rim-analises", ge: () => 60 },
+    { id: "acr", g: "grupoRim", pt: "Albumina/creatinina na urina", en: "Urine albumin/creatinine", un: "mg/g", art: "rim-analises", lt: () => 30 },
+    { id: "pcr", g: "grupoRim", pt: "PCR de alta sensibilidade", en: "High-sensitivity CRP", un: "mg/L", art: "pcr", lt: () => 2 }
+  ];
+  const GRUPOS = ["grupoLip", "grupoPa", "grupoGlic", "grupoCorpo", "grupoRim"];
+
+  // ---------- Estado ----------
+  const guardar = (k, v) => { try { localStorage.setItem("omc-" + k, v); } catch (e) { } };
+  const ler = (k) => { try { return localStorage.getItem("omc-" + k); } catch (e) { return null; } };
+  const lerJson = (k, d) => { try { const v = JSON.parse(ler(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } };
+  let idioma = (() => { const g = ler("idioma"); if (g === "pt" || g === "en") return g; return /^pt/i.test(navigator.language || "") ? "pt" : "en"; })();
+  let categoria = "todos";
+  let perfil = ler("perfil") || "todos";
+  let pesquisa = "";
+  let vistaAtual = location.hash === "#metas" ? "metas" : "guia";
+  const abertos = new Set(location.hash && location.hash !== "#metas" ? [location.hash.slice(1)] : []);
+  let defs = Object.assign({ risco: "mto", sexo: "m", diabetes: false, altura: "" }, lerJson("defs", {}));
+  let valores = lerJson("valores", {});
+  let confirmarApagarTudo = false;
+
+  const vista = document.getElementById("vista");
+  const u = () => UI[idioma];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const normalizar = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const INDICE = Object.fromEntries(ARTIGOS.map((a) => [a.id, normalizar([a.pt.p, ...a.pt.r, ...a.pt.l, a.en.p, ...a.en.r, ...a.en.l].join(" "))]));
+  const num = (x) => idioma === "pt" ? String(x).replace(".", ",") : String(x);
+  const hoje = () => new Date().toISOString().slice(0, 10);
+  const dataTxt = (d) => { const [a, m, dd] = d.split("-"); return `${dd}/${m}/${a}`; };
+
+  function filtrados() {
+    const termos = normalizar(pesquisa).split(/\s+/).filter((t) => t.length > 1);
+    return ARTIGOS.filter((a) =>
+      (categoria === "todos" || a.cat === categoria) &&
+      (perfil === "todos" || a.perfil.includes(perfil)) &&
+      termos.every((t) => INDICE[a.id].includes(t)));
+  }
+
+  // ---------- Instalação ----------
+  let pedidoInstalar = null;
+  let instFechado = ler("inst-fechado") === "1";
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedidoInstalar = e; desenhar(); });
+  window.addEventListener("appinstalled", () => { pedidoInstalar = null; instFechado = true; desenhar(); });
+  const ua = navigator.userAgent || "";
+  const instalada = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const ehIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const ehAndroid = /Android/i.test(ua);
+  const embutido = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Messenger|Snapchat|TikTok|LinkedInApp|\bwv\b/i.test(ua);
+  const ehSafariIos = ehIos && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) && !embutido;
+
+  function cartaoInstalar() {
+    const x = u();
+    if (instalada() || instFechado || (!ehIos && !ehAndroid && !pedidoInstalar)) return "";
+    let texto, botao = "", copiar = false;
+    if (embutido) { texto = x.instEmbutido; copiar = true; }
+    else if (pedidoInstalar) { texto = x.instAndroid; botao = `<button class="btn" id="inst-sim" type="button">${x.instBotao}</button>`; }
+    else if (ehIos) { texto = ehSafariIos ? x.instIos : x.instIosOutro; copiar = !ehSafariIos; }
+    else texto = x.instAndroidManual;
+    return `<section class="cartao instalar"><p class="rotulo">${x.instTitulo}</p><p>${texto}</p>
+      <div class="inst-botoes">${botao}${copiar ? `<button class="btn sec" id="inst-copiar" type="button">${x.copiar}</button>` : ""}<button class="btn texto" id="inst-nao" type="button">${x.instFechar}</button></div></section>`;
+  }
+  function ligarInstalar() {
+    const sim = document.getElementById("inst-sim");
+    if (sim) sim.onclick = async () => { pedidoInstalar.prompt(); try { await pedidoInstalar.userChoice; } catch (e) { } pedidoInstalar = null; desenhar(); };
+    const nao = document.getElementById("inst-nao");
+    if (nao) nao.onclick = () => { instFechado = true; guardar("inst-fechado", "1"); desenhar(); };
+    const cp = document.getElementById("inst-copiar");
+    if (cp) cp.onclick = async () => { const url = location.href.split("#")[0]; try { await navigator.clipboard.writeText(url); cp.textContent = u().copiado; } catch (e) { cp.textContent = url; } };
+  }
+
+  // ---------- Guia ----------
+  function selo(nivel) {
+    const x = u();
+    if (nivel === "112") return `<span class="selo s112">${x.n112}</span>`;
+    if (nivel === "urgencia") return `<span class="selo surg">${x.nUrg}</span>`;
+    if (nivel === "medico") return `<span class="selo smed">${x.nMed}</span>`;
+    return "";
+  }
+  const seloEv = (ev) => ev ? `<span class="selo ev ev-${ev}">${esc(EVIDENCIA[ev][idioma])}</span>` : "";
+  const seloPerfil = (a) => a.perfil.length === 1 ? `<span class="perfil-tag">${esc(PERFIS.find((p) => p.id === a.perfil[0])[idioma])}</span>` : "";
+
+  function cartao(a, poucos) {
+    const x = a[idioma];
+    const aberto = abertos.has(a.id) || poucos;
+    const meta = selo(a.nivel) + seloEv(a.ev) + seloPerfil(a);
+    return `
+      <details class="artigo${a.nivel ? " nivel-" + a.nivel : ""}" id="${a.id}" ${aberto ? "open" : ""}>
+        <summary><span class="q">${esc(x.p)}</span>${meta ? `<span class="meta">${meta}</span>` : ""}</summary>
+        <div class="corpo">
+          ${x.r.map((p) => `<p>${esc(p)}</p>`).join("")}
+          ${x.l.length ? `<ul>${x.l.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+          ${a.nivel === "112" ? `<a class="btn b112" href="tel:112">${u().ligar112}</a>` : ""}
+          ${a.refs.length ? `<div class="fontes"><strong>${u().fontes}</strong><ol>${a.refs.map((r) => REFS[r] ? `<li><a href="${esc(REFS[r].url)}" target="_blank" rel="noopener">${esc(REFS[r].txt)}</a></li>` : "").join("")}</ol></div>` : ""}
+        </div>
+      </details>`;
+  }
+
+  function htmlGuia() {
+    const x = u();
+    const lista = filtrados();
+    const poucos = !!pesquisa && lista.length <= 3;
+    return `
+      <section class="pesquisa">
+        <label class="rotulo" for="campo-pesquisa">${x.pesquisa}</label>
+        <input id="campo-pesquisa" type="search" autocomplete="off" placeholder="${x.placeholder}" value="${esc(pesquisa)}">
+        <p class="rotulo">${x.perfil}</p>
+        <div class="temas" role="group" aria-label="${x.perfil}">
+          <button type="button" data-perfil="todos" aria-pressed="${perfil === "todos"}">${x.todosPerfis}</button>
+          ${PERFIS.map((p) => `<button type="button" data-perfil="${p.id}" aria-pressed="${perfil === p.id}">${esc(p[idioma])}</button>`).join("")}
+        </div>
+        <p class="rotulo">${x.temas}</p>
+        <div class="temas" role="group" aria-label="${x.temas}">
+          <button type="button" data-cat="todos" aria-pressed="${categoria === "todos"}">${x.todos}</button>
+          ${CATEGORIAS.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${categoria === c.id}" class="${c.id === "urgencia" ? "tema-urg" : ""}">${esc(c[idioma])}</button>`).join("")}
+        </div>
+      </section>
+      <p class="contagem" aria-live="polite">${x.resultados(lista.length)}</p>
+      <section class="lista">
+        ${lista.length ? CATEGORIAS.filter((c) => lista.some((a) => a.cat === c.id)).map((c) => `
+          <h2 class="tit-cat">${esc(c[idioma])}</h2>
+          ${lista.filter((a) => a.cat === c.id).map((a) => cartao(a, poucos)).join("")}`).join("")
+        : `<div class="vazio"><p>${x.semResultados}</p></div>`}
+      </section>`;
+  }
+
+  // ---------- Metas ----------
+  function avaliar(m, v) {
+    if (m.imc) {
+      const h = parseFloat(defs.altura) / 100;
+      if (!h) return null;
+      const imc = v / (h * h);
+      return { ok: imc >= 20 && imc < 25, extra: `IMC ${num(imc.toFixed(1))} kg/m²`, baixo: imc < 20 };
+    }
+    if (m.ge) { const g = m.ge(defs); return g == null ? null : { ok: v >= g, baixo: v < g }; }
+    if (m.lt) { const l = m.lt(defs); return l == null ? null : { ok: v < l }; }
+    return null;
+  }
+  function textoMeta(m) {
+    const x = u();
+    if (m.imc) return idioma === "pt" ? "IMC 20 a 25 kg/m²" : "BMI 20 to 25 kg/m²";
+    if (m.txt) return `${m.txt} ${m.un}`;
+    if (m.ge) { const g = m.ge(defs); return g == null ? x.semMeta : `≥ ${num(g)} ${m.un}`; }
+    if (m.lt) { const l = m.lt(defs); return l == null ? x.semMeta : `< ${num(l)} ${m.un}`; }
+    return x.semMeta;
+  }
+
+  function htmlMetas() {
+    const x = u();
+    const linha = (m) => {
+      const regs = (valores[m.id] || []).slice().sort((a, b) => b.d.localeCompare(a.d));
+      const ult = regs[0];
+      const av = ult ? avaliar(m, ult.v) : null;
+      let estado = `<span class="estado vazio-e">${x.semValor}</span>`;
+      if (ult) {
+        const cls = av == null ? "neutro" : av.ok ? "ok" : "fora";
+        const txt = av == null ? "" : av.ok ? x.naMeta : (av.baixo ? x.abaixoMeta : x.foraMeta);
+        estado = `<span class="valor-ult">${num(ult.v)} <small>${esc(m.un)}</small></span>${txt ? `<span class="estado ${cls}">${txt}</span>` : ""}${av && av.extra ? `<span class="extra">${av.extra}</span>` : ""}<span class="data-ult">${dataTxt(ult.d)}</span>`;
+      }
+      const nota = m.nota && m.nota(defs) ? `<p class="nota">${x[m.nota(defs)]}</p>` : "";
+      return `
+        <div class="marcador" data-m="${m.id}">
+          <div class="m-topo">
+            <div><p class="m-nome">${esc(m[idioma])}</p><p class="m-meta">${x.meta}: ${textoMeta(m)}</p></div>
+            <div class="m-estado">${estado}</div>
+          </div>
+          ${nota}
+          <div class="m-form">
+            <label><span>${x.valor} (${esc(m.un)})</span><input type="number" inputmode="decimal" step="any" min="0" data-v="${m.id}"></label>
+            <label><span>${x.data}</span><input type="date" value="${hoje()}" max="${hoje()}" data-d="${m.id}"></label>
+            <button type="button" class="btn pequeno" data-guardar="${m.id}">${x.guardar}</button>
+          </div>
+          ${regs.length ? `<details class="hist"><summary>${x.historico} (${regs.length})</summary><ul>${regs.map((r, i) => `<li><span>${dataTxt(r.d)}</span><span>${num(r.v)} ${esc(m.un)}</span><button type="button" class="btn texto mini" data-apagar="${m.id}" data-i="${i}">${x.apagar}</button></li>`).join("")}</ul></details>` : ""}
+          <a class="saber" href="#${m.art}" data-ir="${m.art}">${x.saberMais} ›</a>
+        </div>`;
+    };
+    return `
+      <section class="abertura"><h1>${x.metasTitulo}</h1><p>${x.metasIntro}</p></section>
+      <section class="cartao defs">
+        <label class="rotulo" for="sel-risco">${x.risco}</label>
+        <select id="sel-risco">${["mto", "alto", "mod", "baixo"].map((r) => `<option value="${r}" ${defs.risco === r ? "selected" : ""}>${esc(x.riscos[r])}</option>`).join("")}</select>
+        <p class="ajuda">${x.riscoAjuda}</p>
+        <div class="defs-linha">
+          <label><span class="rotulo">${x.sexo}</span>
+            <select id="sel-sexo"><option value="m" ${defs.sexo === "m" ? "selected" : ""}>${x.homem}</option><option value="f" ${defs.sexo === "f" ? "selected" : ""}>${x.mulher}</option></select></label>
+          <label><span class="rotulo">${x.altura}</span><input id="in-altura" type="number" inputmode="numeric" min="100" max="230" value="${esc(defs.altura)}"></label>
+        </div>
+        <label class="check"><input id="chk-diab" type="checkbox" ${defs.diabetes ? "checked" : ""}> ${x.diabetes}</label>
+      </section>
+      ${GRUPOS.map((g) => `<h2 class="tit-cat">${x[g]}</h2><section class="lista">${MARCADORES.filter((m) => m.g === g).map(linha).join("")}</section>`).join("")}
+      <div class="acoes-metas">
+        <button type="button" class="btn sec" id="btn-imprimir">${x.imprimir}</button>
+        <button type="button" class="btn texto perigo" id="btn-apagar-tudo">${confirmarApagarTudo ? x.confirmarApagar : x.apagarTudo}</button>
+      </div>`;
+  }
+
+  // ---------- Desenho ----------
+  function desenhar(manterFoco) {
+    const x = u();
+    document.documentElement.lang = idioma === "pt" ? "pt-PT" : "en";
+    document.title = `${x.app} · ${x.marca}`;
+    document.getElementById("nome-marca").textContent = x.marca;
+    document.getElementById("nome-app").textContent = x.app;
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
+
+    vista.innerHTML = `
+      ${cartaoInstalar()}
+      ${vistaAtual === "guia" ? `<section class="abertura"><h1>${x.titulo}</h1><p>${x.intro}</p></section>` : ""}
+      <section class="faixa-urgencia" aria-label="${x.emergencia}">
+        <a class="btn b112" href="tel:112">${x.ligar112}</a>
+        <a class="btn bsns" href="tel:808242424">${x.sns} · ${x.numSns}</a>
+      </section>
+      <nav class="separadores" aria-label="${x.app}">
+        <button type="button" data-vista="guia" aria-pressed="${vistaAtual === "guia"}">${x.tabGuia}</button>
+        <button type="button" data-vista="metas" aria-pressed="${vistaAtual === "metas"}">${x.tabMetas}</button>
+      </nav>
+      ${vistaAtual === "guia" ? htmlGuia() : htmlMetas()}
+      <p class="aviso-final">${x.aviso}</p>`;
+
+    document.getElementById("rodape").innerHTML = `
+      <div class="rodape-marca"><img src="icons/logo-emblema.png" alt="" width="40" height="40"><div><strong>omeucoração</strong><br>${esc(x.marca)}</div></div>
+      <p>${x.sobre}</p>
+      <p><a href="privacidade.html#${idioma}">${x.privacidade}</a> · v${VERSAO_APP}</p>`;
+
+    ligar();
+    ligarInstalar();
+    if (manterFoco) { const c = document.getElementById("campo-pesquisa"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }
+  }
+
+  function irPara(id) {
+    vistaAtual = "guia"; categoria = "todos"; perfil = "todos"; pesquisa = "";
+    abertos.add(id);
+    history.replaceState(null, "", "#" + id);
+    desenhar();
+    const el = document.getElementById(id); if (el) el.scrollIntoView({ block: "start" });
+  }
+
+  function gravarValores() { guardar("valores", JSON.stringify(valores)); }
+  function gravarDefs() { guardar("defs", JSON.stringify(defs)); }
+
+  function ligar() {
+    vista.querySelectorAll("[data-vista]").forEach((b) => (b.onclick = () => {
+      vistaAtual = b.dataset.vista; confirmarApagarTudo = false;
+      history.replaceState(null, "", vistaAtual === "metas" ? "#metas" : location.pathname + location.search);
+      desenhar(); window.scrollTo(0, 0);
+    }));
+
+    if (vistaAtual === "guia") {
+      const campo = document.getElementById("campo-pesquisa");
+      let t;
+      campo.oninput = (e) => { clearTimeout(t); t = setTimeout(() => { pesquisa = e.target.value; desenhar(true); }, 200); };
+      vista.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { categoria = b.dataset.cat; desenhar(); }));
+      vista.querySelectorAll("[data-perfil]").forEach((b) => (b.onclick = () => { perfil = b.dataset.perfil; guardar("perfil", perfil); desenhar(); }));
+      vista.querySelectorAll("details.artigo").forEach((d) => d.addEventListener("toggle", () => { if (d.open) abertos.add(d.id); else abertos.delete(d.id); }));
+      return;
+    }
+
+    document.getElementById("sel-risco").onchange = (e) => { defs.risco = e.target.value; gravarDefs(); desenhar(); };
+    document.getElementById("sel-sexo").onchange = (e) => { defs.sexo = e.target.value; gravarDefs(); desenhar(); };
+    document.getElementById("chk-diab").onchange = (e) => { defs.diabetes = e.target.checked; gravarDefs(); desenhar(); };
+    document.getElementById("in-altura").onchange = (e) => { defs.altura = e.target.value; gravarDefs(); desenhar(); };
+    vista.querySelectorAll("[data-guardar]").forEach((b) => (b.onclick = () => {
+      const id = b.dataset.guardar;
+      const vIn = vista.querySelector(`[data-v="${id}"]`), dIn = vista.querySelector(`[data-d="${id}"]`);
+      const v = parseFloat(String(vIn.value).replace(",", "."));
+      if (!isFinite(v) || v < 0) { vIn.focus(); return; }
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(dIn.value) ? dIn.value : hoje();
+      (valores[id] = valores[id] || []).push({ v, d });
+      gravarValores(); confirmarApagarTudo = false; desenhar();
+      const el = vista.querySelector(`[data-m="${id}"] .m-estado`); if (el) el.classList.add("pulsar");
+    }));
+    vista.querySelectorAll("[data-apagar]").forEach((b) => (b.onclick = () => {
+      const id = b.dataset.apagar, i = +b.dataset.i;
+      const ord = (valores[id] || []).slice().sort((a, c) => c.d.localeCompare(a.d));
+      const alvo = ord[i];
+      valores[id] = (valores[id] || []).filter((r) => r !== alvo);
+      gravarValores(); desenhar();
+      const h = vista.querySelector(`[data-m="${id}"] details.hist`); if (h) h.open = true;
+    }));
+    vista.querySelectorAll("[data-ir]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); irPara(a.dataset.ir); }));
+    document.getElementById("btn-imprimir").onclick = () => { vista.querySelectorAll("details.hist").forEach((d) => (d.open = true)); window.print(); };
+    document.getElementById("btn-apagar-tudo").onclick = () => {
+      if (!confirmarApagarTudo) { confirmarApagarTudo = true; desenhar(); return; }
+      valores = {}; gravarValores(); confirmarApagarTudo = false; desenhar();
+    };
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { idioma = b.dataset.lang; guardar("idioma", idioma); desenhar(); }));
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#metas") { vistaAtual = "metas"; desenhar(); }
+    else if (location.hash && ARTIGOS.some((a) => a.id === location.hash.slice(1))) irPara(location.hash.slice(1));
+  });
+  desenhar();
+  if (vistaAtual === "guia" && location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+})();

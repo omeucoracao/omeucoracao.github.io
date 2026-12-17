@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "omeucoração · Osteopata João Martins",
+  "short_name": "omeucoração",
+  "description": "Prevenção do enfarte e cuidados depois de enfarte, stent ou bypass, com base nas diretrizes de cardiologia. Heart attack prevention and care after a heart attack, stent or bypass.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F8",
+  "theme_color": "#B51F3A",
+  "categories": ["health", "medical", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
