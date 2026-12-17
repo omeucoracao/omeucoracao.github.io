@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidade e RGPD · Privacy and GDPR · omeucoração</title>
 <style>
-  :root { --bg: #FFF8F8; --ink: #2A1A20; --muted: #6E5560; --line: #F0DADF; --surface: #FFFFFF; --accent: #A3203A; color-scheme: light; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #170E12; --ink: #F5E9EC; --muted: #C4A9B2; --line: #3D2830; --surface: #22141A; --accent: #FF9AAA; color-scheme: dark; } }
+  :root { --bg: #FFFAF8; --ink: #2A1A20; --muted: #6E5560; --line: #F0DADF; --surface: #FFFFFF; --accent: #B0384E; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --bg: #1A1216; --ink: #F5E9EC; --muted: #C4A9B2; --line: #3D2B33; --surface: #23171D; --accent: #F7AEBA; color-scheme: dark; } }
+  :root[data-tema="escuro"] { --bg: #1A1216; --ink: #F5E9EC; --muted: #C4A9B2; --line: #3D2B33; --surface: #23171D; --accent: #F7AEBA; color-scheme: dark; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
   main { max-width: 720px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
   section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 18px 0 6px; } .meta { color: var(--muted); font-size: 0.9rem; }
   a { color: var(--accent); } nav { margin-bottom: 16px; }
 </style>
+<script>try { var t = localStorage.getItem("omc-tema"); if (t) document.documentElement.setAttribute("data-tema", t); } catch (e) { }</script>
 </head>
 <body>
 <main>

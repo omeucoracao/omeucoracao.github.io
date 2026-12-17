@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 90">
+  <!-- Faixa decorativa no fundo do topo: brilhos suaves, linha de batimento e corações. -->
+  <defs>
+    <radialGradient id="r1"><stop offset="0" stop-color="#FFB8C4" stop-opacity="0.55"/><stop offset="1" stop-color="#FFB8C4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="r2"><stop offset="0" stop-color="#C9B6F2" stop-opacity="0.5"/><stop offset="1" stop-color="#C9B6F2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="320" cy="50" rx="80" ry="40" fill="url(#r1)"/>
+  <ellipse cx="368" cy="66" rx="30" ry="18" fill="url(#r2)"/>
+  <path d="M8 58 H190 L206 58 L218 30 L232 84 L246 14 L260 74 L272 58 H300" fill="none" stroke="#E35D72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+  <path d="M340 34 C 330 25 316 30 316 43 C 316 56 332 65 340 71 C 348 65 364 56 364 43 C 364 30 350 25 340 34 Z" fill="#E35D72" opacity="0.35"/>
+  <path d="M310 18 C 305 14 299 16 299 22 C 299 28 307 32 310 34 C 313 32 321 28 321 22 C 321 16 315 14 310 18 Z" fill="#E35D72" opacity="0.25"/>
+  <path d="M382 30 C 379 27 374 29 374 33 C 374 37 380 40 382 41 C 384 40 390 37 390 33 C 390 29 385 27 382 30 Z" fill="#9B7FE0" opacity="0.3"/>
+</svg>

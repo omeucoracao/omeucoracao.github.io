@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.6";
+  const VERSAO_APP = "1.1.0";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -37,6 +37,7 @@
       meta: "Meta", naMeta: "Na meta", foraMeta: "Acima da meta", abaixoMeta: "Abaixo do desejável", semMeta: "Sem meta definida",
       semValor: "Ainda sem registos", saberMais: "Saber mais", imprimir: "Imprimir ou guardar em PDF",
       apagarTudo: "Apagar todos os registos", confirmarApagar: "Toque de novo para confirmar",
+      temaParaClaro: "Mudar para modo claro", temaParaEscuro: "Mudar para modo escuro",
       consTitulo: "Antes de começar: os seus dados",
       consTexto: "Nesta secção vai escrever dados pessoais de saúde, como valores de análises, tensão arterial, peso, altura e sexo.",
       consLista: ["Ficam guardados apenas neste telemóvel ou navegador.", "Não são enviados ao autor nem partilhados com ninguém, e não são usados para publicidade.", "Pode apagá-los a qualquer momento com o botão «Apagar todos os registos», o que retira também esta aceitação."],
@@ -80,6 +81,7 @@
       meta: "Target", naMeta: "On target", foraMeta: "Above target", abaixoMeta: "Below desirable", semMeta: "No set target",
       semValor: "No entries yet", saberMais: "Learn more", imprimir: "Print or save as PDF",
       apagarTudo: "Delete all entries", confirmarApagar: "Tap again to confirm",
+      temaParaClaro: "Switch to light mode", temaParaEscuro: "Switch to dark mode",
       consTitulo: "Before you start: your data",
       consTexto: "In this section you will enter personal health data, such as test results, blood pressure, weight, height and sex.",
       consLista: ["They are stored only on this phone or browser.", "They are not sent to the author or shared with anyone, and are not used for advertising.", "You can delete them at any time with the “Delete all entries” button, which also withdraws this acceptance."],
@@ -130,6 +132,18 @@
   let defs = Object.assign({ risco: "mto", sexo: "m", diabetes: false, altura: "" }, lerJson("defs", {}));
   let valores = lerJson("valores", {});
   let consentimento = ler("consentimento");
+  let tema = ler("tema"); // "claro", "escuro" ou null (segue o telemóvel)
+  const sistemaEscuro = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
+  const ICONE_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const ICONE_LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  function aplicarTema() {
+    if (tema) document.documentElement.setAttribute("data-tema", tema); else document.documentElement.removeAttribute("data-tema");
+    const escuro = tema ? tema === "escuro" : sistemaEscuro.matches;
+    const b = document.getElementById("btn-tema"), x = u();
+    b.innerHTML = escuro ? ICONE_SOL : ICONE_LUA;
+    b.setAttribute("aria-label", escuro ? x.temaParaClaro : x.temaParaEscuro); b.title = b.getAttribute("aria-label");
+    document.getElementById("cor-tema").setAttribute("content", escuro ? "#23171D" : "#FFFFFF");
+  }
   let confirmarApagarTudo = false;
 
   const vista = document.getElementById("vista");
@@ -325,6 +339,7 @@
     document.title = x.app;
     document.getElementById("nome-app").textContent = x.app;
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
+    aplicarTema();
 
     vista.innerHTML = `
       ${cartaoInstalar()}
@@ -417,6 +432,11 @@
     };
   }
 
+  document.getElementById("btn-tema").onclick = () => {
+    const escuro = tema ? tema === "escuro" : sistemaEscuro.matches;
+    tema = escuro ? "claro" : "escuro"; guardar("tema", tema); aplicarTema();
+  };
+  if (sistemaEscuro.addEventListener) sistemaEscuro.addEventListener("change", aplicarTema);
   document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { idioma = b.dataset.lang; guardar("idioma", idioma); desenhar(); }));
   window.addEventListener("hashchange", () => {
     if (location.hash === "#metas") { vistaAtual = "metas"; desenhar(); }

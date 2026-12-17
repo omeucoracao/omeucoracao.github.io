@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>omeucoração</title>
 <meta name="description" content="Prevenção do enfarte e cuidados depois de enfarte, stent ou bypass, com base nas diretrizes de cardiologia. Heart attack prevention and care after a heart attack, stent or bypass, based on cardiology guidelines.">
-<meta name="theme-color" content="#B51F3A">
+<meta name="theme-color" id="cor-tema" content="#FFFFFF">
+<script>try { var t = localStorage.getItem("omc-tema"); if (t) document.documentElement.setAttribute("data-tema", t); } catch (e) { }</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,9 +22,12 @@
       <img class="marca-logo" src="icons/logo-emblema.png" alt="" width="40" height="40">
       <div class="marca-txt"><span id="nome-app">omeucoração</span></div>
     </div>
-    <div class="idiomas" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="topo-acoes">
+      <button type="button" class="btn-tema" id="btn-tema" aria-label="Modo claro ou escuro"></button>
+      <div class="idiomas" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
