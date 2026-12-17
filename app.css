@@ -188,3 +188,74 @@ a { color: var(--link); }
 
 /* Autoria */
 .desenvolvido { color: var(--ink); font-weight: 700; font-size: 0.95rem; }
+
+/* Cartão "Respire comigo" */
+.cartao-resp { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: linear-gradient(135deg, #E9F6F4 0%, #EEF0FC 100%); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.resp-mini { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: rgba(46, 158, 140, 0.15); }
+.resp-mini span { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9FE0D4, #3FA897); animation: respirar-mini 10s ease-in-out infinite; }
+@keyframes respirar-mini { 0%, 100% { transform: scale(0.65); } 50% { transform: scale(1.15); } }
+.resp-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.resp-txt strong { font-size: 1.05rem; }
+.resp-txt span { font-size: 0.88rem; color: var(--muted); }
+.resp-seta { font-size: 1.6rem; color: var(--muted); }
+
+/* Grelha de temas ilustrados */
+.tit-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grelha-temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tema-cartao { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 12px 6px 10px; min-height: 112px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; font: inherit; font-size: 0.82rem; font-weight: 650; line-height: 1.2; color: var(--ink); text-align: center; cursor: pointer; }
+.tema-cartao svg { width: 48px; height: 48px; flex: 0 0 auto; }
+.tema-cartao[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-ink); box-shadow: 0 2px 8px rgba(156, 43, 64, 0.12); }
+.tema-cartao.urg { border-color: #F3B9B4; }
+@media (min-width: 560px) { .grelha-temas { grid-template-columns: repeat(4, 1fr); } }
+
+/* Gráfico das análises */
+.grafico { width: 100%; height: auto; display: block; }
+.grafico .g-zona { fill: var(--ok-soft); }
+.grafico .g-meta { stroke: var(--ok); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.grafico .g-val { fill: var(--ink); font-size: 11px; font-weight: 700; }
+.g-caixa { display: flex; flex-direction: column; gap: 4px; }
+.g-legenda { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.g-amostra { width: 18px; height: 10px; border-radius: 3px; background: var(--ok-soft); border-top: 2px dashed var(--ok); }
+.grafico .g-linha { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico .g-pt { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.grafico .g-pt.ok { stroke: var(--ok); }
+.grafico .g-pt.fora { stroke: #D2461F; }
+.grafico .g-data { fill: var(--muted); font-size: 10px; }
+
+/* Respiração guiada */
+.sem-scroll { overflow: hidden; }
+.respirar { position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: linear-gradient(160deg, #E9F6F4 0%, #F3EEFB 55%, #FDEBEE 100%); }
+.resp-caixa { max-width: 520px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.resp-topo { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.resp-topo h2 { margin: 0; font-size: 1.3rem; }
+.btn-fechar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.resp-opcoes { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.resp-opcoes[hidden] { display: none; }
+.resp-opcoes .temas { flex-wrap: wrap; }
+.resp-desc { font-size: 0.9rem; color: var(--muted); }
+.resp-palco { width: 100%; height: 280px; display: grid; place-items: center; position: relative; }
+.resp-palco > * { grid-area: 1 / 1; }
+.bolha { width: 250px; height: 250px; border-radius: 50%; display: grid; place-items: center; transform: scale(0.55);
+  transition-property: transform; transition-timing-function: ease-in-out; transition-duration: 1s;
+  background: radial-gradient(circle at 38% 35%, #C8F0E8 0%, #7FD1C2 45%, #5FA8D3 100%); box-shadow: 0 0 0 18px rgba(95, 168, 211, 0.12), 0 0 60px rgba(95, 168, 211, 0.35); }
+.bolha.cheia { transform: scale(1); }
+.bolha-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; color: #10303A; }
+.bolha-in span:first-child { font-size: 1.35rem; font-weight: 800; }
+.resp-seg { font-size: 1.1rem; font-weight: 700; opacity: 0.8; min-height: 1.4em; }
+.resp-fim { font-weight: 700; min-height: 1.2em; }
+.resp-total { color: var(--muted); font-size: 0.9rem; }
+.resp-total[hidden] { display: none; }
+.resp-caixa .btn { min-width: 180px; }
+.resp-aviso { font-size: 0.82rem; color: var(--muted); max-width: 420px; }
+@media (prefers-reduced-motion: reduce) { .bolha { transition-duration: 0s !important; } .resp-mini span { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .cartao-resp { background: linear-gradient(135deg, #18302D 0%, #24213A 100%); }
+  :root:not([data-tema="claro"]) .respirar { background: linear-gradient(160deg, #12221F 0%, #1D1A2C 55%, #2A1820 100%); }
+  :root:not([data-tema="claro"]) .tema-cartao .ic-bg { opacity: 0.9; }
+}
+:root[data-tema="escuro"] .cartao-resp { background: linear-gradient(135deg, #18302D 0%, #24213A 100%); }
+:root[data-tema="escuro"] .respirar { background: linear-gradient(160deg, #12221F 0%, #1D1A2C 55%, #2A1820 100%); }
+@media print { .cartao-resp, .respirar { display: none !important; } }

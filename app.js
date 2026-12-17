@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.1.0";
+  const VERSAO_APP = "1.2.0";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -38,6 +38,19 @@
       semValor: "Ainda sem registos", saberMais: "Saber mais", imprimir: "Imprimir ou guardar em PDF",
       apagarTudo: "Apagar todos os registos", confirmarApagar: "Toque de novo para confirmar",
       temaParaClaro: "Mudar para modo claro", temaParaEscuro: "Mudar para modo escuro",
+      verTodos: "Ver todos os temas",
+      respCartaoTit: "Respire comigo", respCartaoSub: "Um exercício guiado de 1 a 5 minutos para acalmar o corpo e a mente.",
+      respAbrir: "Fazer um exercício de respiração",
+      respTitulo: "Respire comigo", respFechar: "Fechar",
+      respModo: "Exercício", respLenta: "Respiração lenta", respLentaDesc: "Inspire 5 segundos, expire 5 segundos. Cerca de 6 respirações por minuto.",
+      respCalma: "Respiração 4-7-8", respCalmaDesc: "Inspire 4, sustenha 7, expire 8. Para relaxar ou adormecer.",
+      respDuracao: "Duração", respMin: (n) => n + " min",
+      respComecar: "Começar", respParar: "Parar", respDeNovo: "Repetir",
+      respInsp: "Inspire", respSeg: "Sustenha", respExp: "Expire", respPronto: "Pronto?",
+      respFim: "Muito bem. Repare como se sente agora.",
+      respRestante: "Tempo restante",
+      respAviso: "Respire pelo nariz, sem forçar. Se sentir tonturas, pare e respire normalmente. Se tiver dor no peito, ligue 112.",
+      grafico: (n, a, b) => `Evolução: ${n} registos, de ${a} a ${b}`, metaLinha: "meta", zonaMeta: "Zona da meta",
       consTitulo: "Antes de começar: os seus dados",
       consTexto: "Nesta secção vai escrever dados pessoais de saúde, como valores de análises, tensão arterial, peso, altura e sexo.",
       consLista: ["Ficam guardados apenas neste telemóvel ou navegador.", "Não são enviados ao autor nem partilhados com ninguém, e não são usados para publicidade.", "Pode apagá-los a qualquer momento com o botão «Apagar todos os registos», o que retira também esta aceitação."],
@@ -82,6 +95,19 @@
       semValor: "No entries yet", saberMais: "Learn more", imprimir: "Print or save as PDF",
       apagarTudo: "Delete all entries", confirmarApagar: "Tap again to confirm",
       temaParaClaro: "Switch to light mode", temaParaEscuro: "Switch to dark mode",
+      verTodos: "See all topics",
+      respCartaoTit: "Breathe with me", respCartaoSub: "A guided 1 to 5 minute exercise to calm body and mind.",
+      respAbrir: "Do a breathing exercise",
+      respTitulo: "Breathe with me", respFechar: "Close",
+      respModo: "Exercise", respLenta: "Slow breathing", respLentaDesc: "Breathe in 5 seconds, out 5 seconds. About 6 breaths a minute.",
+      respCalma: "4-7-8 breathing", respCalmaDesc: "Breathe in 4, hold 7, out 8. To relax or fall asleep.",
+      respDuracao: "Duration", respMin: (n) => n + " min",
+      respComecar: "Start", respParar: "Stop", respDeNovo: "Again",
+      respInsp: "Breathe in", respSeg: "Hold", respExp: "Breathe out", respPronto: "Ready?",
+      respFim: "Well done. Notice how you feel now.",
+      respRestante: "Time left",
+      respAviso: "Breathe through your nose, without forcing. If you feel dizzy, stop and breathe normally. If you have chest pain, call emergency services.",
+      grafico: (n, a, b) => `Trend: ${n} entries, from ${a} to ${b}`, metaLinha: "target", zonaMeta: "Target zone",
       consTitulo: "Before you start: your data",
       consTexto: "In this section you will enter personal health data, such as test results, blood pressure, weight, height and sex.",
       consLista: ["They are stored only on this phone or browser.", "They are not sent to the author or shared with anyone, and are not used for advertising.", "You can delete them at any time with the “Delete all entries” button, which also withdraws this acceptance."],
@@ -118,6 +144,12 @@
     { id: "pcr", g: "grupoRim", pt: "PCR de alta sensibilidade", en: "High-sensitivity CRP", un: "mg/L", art: "pcr", lt: () => 2 }
   ];
   const GRUPOS = ["grupoLip", "grupoPa", "grupoGlic", "grupoCorpo", "grupoRim"];
+  const CURTOS = {
+    urgencia: { pt: "Sintomas e emergência", en: "Symptoms and emergency" }, doenca: { pt: "A doença", en: "The disease" },
+    prevencao: { pt: "Prevenção", en: "Prevention" }, depois: { pt: "Depois do enfarte", en: "After a heart attack" },
+    analises: { pt: "Análises", en: "Tests" }, exercicio: { pt: "Atividade física", en: "Physical activity" }
+  };
+  const ARTIGOS_RESP = new Set(["respiracao", "emocoes", "medo-pos-enfarte", "stress", "ansiedade-coracao"]);
 
   // ---------- Estado ----------
   const guardar = (k, v) => { try { localStorage.setItem("omc-" + k, v); } catch (e) { } };
@@ -217,6 +249,7 @@
           ${x.r.map((p) => `<p>${esc(p)}</p>`).join("")}
           ${x.l.length ? `<ul>${x.l.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
           ${a.nivel === "112" ? `<a class="btn b112" href="tel:112">${u().ligar112}</a>` : ""}
+          ${ARTIGOS_RESP.has(a.id) ? `<button type="button" class="btn" data-respirar>${u().respAbrir}</button>` : ""}
           ${a.refs.length ? `<div class="fontes"><strong>${u().fontes}</strong><ol>${a.refs.map((r) => REFS[r] ? `<li><a href="${esc(REFS[r].url)}" target="_blank" rel="noopener">${esc(REFS[r].txt)}</a></li>` : "").join("")}</ol></div>` : ""}
         </div>
       </details>`;
@@ -227,6 +260,11 @@
     const lista = filtrados();
     const poucos = !!pesquisa && lista.length <= 3;
     return `
+      <button type="button" class="cartao-resp" data-respirar>
+        <span class="resp-mini" aria-hidden="true"><span></span></span>
+        <span class="resp-txt"><strong>${x.respCartaoTit}</strong><span>${x.respCartaoSub}</span></span>
+        <span class="resp-seta" aria-hidden="true">›</span>
+      </button>
       <section class="pesquisa">
         <label class="rotulo" for="campo-pesquisa">${x.pesquisa}</label>
         <input id="campo-pesquisa" type="search" autocomplete="off" placeholder="${x.placeholder}" value="${esc(pesquisa)}">
@@ -235,10 +273,9 @@
           <button type="button" data-perfil="todos" aria-pressed="${perfil === "todos"}">${x.todosPerfis}</button>
           ${PERFIS.map((p) => `<button type="button" data-perfil="${p.id}" aria-pressed="${perfil === p.id}">${esc(p[idioma])}</button>`).join("")}
         </div>
-        <p class="rotulo">${x.temas}</p>
-        <div class="temas" role="group" aria-label="${x.temas}">
-          <button type="button" data-cat="todos" aria-pressed="${categoria === "todos"}">${x.todos}</button>
-          ${CATEGORIAS.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${categoria === c.id}" class="${c.id === "urgencia" ? "tema-urg" : ""}">${esc(c[idioma])}</button>`).join("")}
+        <div class="tit-linha"><p class="rotulo">${x.temas}</p>${categoria !== "todos" ? `<button type="button" class="btn texto mini" data-cat="todos">${x.verTodos}</button>` : ""}</div>
+        <div class="grelha-temas" role="group" aria-label="${x.temas}">
+          ${CATEGORIAS.map((c) => `<button type="button" class="tema-cartao${c.id === "urgencia" ? " urg" : ""}" data-cat="${c.id}" aria-pressed="${categoria === c.id}">${ICONES[c.id] || ""}<span>${esc((CURTOS[c.id] || c)[idioma])}</span></button>`).join("")}
         </div>
       </section>
       <p class="contagem" aria-live="polite">${x.resultados(lista.length)}</p>
@@ -271,6 +308,42 @@
     return x.semMeta;
   }
 
+  function limitesMeta(m) {
+    if (m.imc) { const h = parseFloat(defs.altura) / 100; return h ? { min: 20 * h * h, max: 25 * h * h } : null; }
+    if (m.ge) { const g = m.ge(defs); return g == null ? null : { min: g }; }
+    if (m.lt) { const l = m.lt(defs); return l == null ? null : { max: l }; }
+    return null;
+  }
+  function grafico(m, regs) {
+    const x = u();
+    const pts = regs.slice().sort((a, b) => a.d.localeCompare(b.d));
+    if (pts.length < 2) return "";
+    const lim = limitesMeta(m);
+    const vals = pts.map((p) => p.v).concat(lim ? [lim.min, lim.max].filter((v) => v != null) : []);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.15 || Math.abs(hi) * 0.1 || 1; lo -= pad; hi += pad;
+    const W = 320, H = 110, L = 8, R = 8, T = 10, B = 22;
+    const X = (i) => L + (pts.length === 1 ? 0 : (i * (W - L - R)) / (pts.length - 1));
+    const Y = (v) => T + ((hi - v) * (H - T - B)) / (hi - lo);
+    let zona = "", linhas = "";
+    if (lim) {
+      const y1 = lim.max != null ? Y(lim.max) : T, y2 = lim.min != null ? Y(lim.min) : H - B;
+      zona = `<rect class="g-zona" x="${L}" y="${Math.min(y1, y2)}" width="${W - L - R}" height="${Math.abs(y2 - y1)}" rx="4"/>`;
+      [lim.max, lim.min].filter((v) => v != null).forEach((v) => {
+        linhas += `<line class="g-meta" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+      });
+    }
+    const caminho = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(" ");
+    const pontos = pts.map((p, i) => { const av = avaliar(m, p.v); const cls = av == null ? "" : av.ok ? " ok" : " fora";
+      return `<circle class="g-pt${cls}" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"><title>${dataTxt(p.d)}: ${num(p.v)} ${esc(m.un)}</title></circle>`; }).join("");
+    const etiqueta = (i, ancora) => { const y = Y(pts[i].v); const yy = y - 9 < T + 2 ? y + 17 : y - 9;
+      return `<text class="g-val" x="${X(i).toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${ancora}">${num(pts[i].v)}</text>`; };
+    const valores = etiqueta(0, "start") + etiqueta(pts.length - 1, "end");
+    const rotulos = valores + `<text class="g-data" x="${L}" y="${H - 6}">${dataTxt(pts[0].d)}</text><text class="g-data" x="${W - R}" y="${H - 6}" text-anchor="end">${dataTxt(pts[pts.length - 1].d)}</text>`;
+    const legenda = lim ? `<p class="g-legenda"><span class="g-amostra"></span>${x.zonaMeta}</p>` : "";
+    return `<div class="g-caixa"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.grafico(pts.length, dataTxt(pts[0].d), dataTxt(pts[pts.length - 1].d)))}">${zona}${linhas}<path class="g-linha" d="${caminho}"/>${pontos}${rotulos}</svg>${legenda}</div>`;
+  }
+
   function htmlMetas() {
     const x = u();
     const linha = (m) => {
@@ -291,6 +364,7 @@
             <div class="m-estado">${estado}</div>
           </div>
           ${nota}
+          ${grafico(m, regs)}
           <div class="m-form">
             <label><span>${x.valor} (${esc(m.un)})</span><input type="number" inputmode="decimal" step="any" min="0" data-v="${m.id}"></label>
             <label><span>${x.data}</span><input type="date" value="${hoje()}" max="${hoje()}" data-d="${m.id}"></label>
@@ -331,6 +405,80 @@
         <button type="button" class="btn texto perigo" id="btn-apagar-tudo">${confirmarApagarTudo ? x.confirmarApagar : x.apagarTudo}</button>
       </div>`;
   }
+
+  // ---------- Respiração guiada ----------
+  const PADROES = { lenta: [["insp", 5], ["exp", 5]], calma: [["insp", 4], ["seg", 7], ["exp", 8]] };
+  const resp = { aberto: false, modo: ler("resp-modo") || "lenta", min: parseInt(ler("resp-min"), 10) || 3, ativo: false, fimTotal: 0, fimFase: 0, timer: null, relogio: null, origem: null, terminou: false };
+  const painelResp = document.getElementById("respirar");
+  const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  function desenharResp() {
+    const x = u();
+    painelResp.innerHTML = `
+      <div class="resp-caixa">
+        <div class="resp-topo"><h2 id="resp-tit">${x.respTitulo}</h2><button type="button" class="btn-fechar" id="resp-fechar" aria-label="${x.respFechar}">×</button></div>
+        <div class="resp-opcoes" ${resp.ativo ? "hidden" : ""}>
+          <p class="rotulo">${x.respModo}</p>
+          <div class="temas" role="group" aria-label="${x.respModo}">
+            <button type="button" data-rmodo="lenta" aria-pressed="${resp.modo === "lenta"}">${x.respLenta}</button>
+            <button type="button" data-rmodo="calma" aria-pressed="${resp.modo === "calma"}">${x.respCalma}</button>
+          </div>
+          <p class="resp-desc">${resp.modo === "lenta" ? x.respLentaDesc : x.respCalmaDesc}</p>
+          <p class="rotulo">${x.respDuracao}</p>
+          <div class="temas" role="group" aria-label="${x.respDuracao}">${[1, 3, 5].map((n) => `<button type="button" data-rmin="${n}" aria-pressed="${resp.min === n}">${x.respMin(n)}</button>`).join("")}</div>
+        </div>
+        <div class="resp-palco">
+          <div class="bolha" id="bolha"></div><div class="bolha-in"><span id="resp-fase">${resp.terminou ? "" : x.respPronto}</span><span id="resp-seg" class="resp-seg"></span></div>
+        </div>
+        <p class="resp-fim" id="resp-fim" aria-live="polite">${resp.terminou ? x.respFim : ""}</p>
+        <p class="resp-total" ${resp.ativo ? "" : "hidden"}>${x.respRestante}: <span id="resp-total"></span></p>
+        <button type="button" class="btn" id="resp-acao">${resp.ativo ? x.respParar : resp.terminou ? x.respDeNovo : x.respComecar}</button>
+        <p class="resp-aviso">${x.respAviso}</p>
+      </div>`;
+    painelResp.querySelector("#resp-fechar").onclick = fecharResp;
+    painelResp.querySelectorAll("[data-rmodo]").forEach((b) => (b.onclick = () => { resp.modo = b.dataset.rmodo; guardar("resp-modo", resp.modo); resp.terminou = false; desenharResp(); }));
+    painelResp.querySelectorAll("[data-rmin]").forEach((b) => (b.onclick = () => { resp.min = parseInt(b.dataset.rmin, 10); guardar("resp-min", String(resp.min)); resp.terminou = false; desenharResp(); }));
+    painelResp.querySelector("#resp-acao").onclick = () => (resp.ativo ? pararResp(false) : comecarResp());
+  }
+  function abrirResp(origem) {
+    resp.aberto = true; resp.origem = origem || document.activeElement; resp.terminou = false;
+    painelResp.hidden = false; document.body.classList.add("sem-scroll");
+    desenharResp(); painelResp.querySelector("#resp-fechar").focus();
+  }
+  function fecharResp() {
+    pararResp(false); resp.aberto = false; resp.terminou = false;
+    painelResp.hidden = true; painelResp.innerHTML = ""; document.body.classList.remove("sem-scroll");
+    if (location.hash === "#respirar") history.replaceState(null, "", location.pathname + location.search);
+    if (resp.origem && resp.origem.focus) resp.origem.focus();
+  }
+  function fase(i) {
+    if (!resp.ativo) return;
+    const padrao = PADROES[resp.modo];
+    if (i === 0 && Date.now() >= resp.fimTotal) { pararResp(true); return; }
+    const [nome, seg] = padrao[i];
+    const x = u(), b = document.getElementById("bolha");
+    document.getElementById("resp-fase").textContent = nome === "insp" ? x.respInsp : nome === "exp" ? x.respExp : x.respSeg;
+    if (b) { b.style.transitionDuration = seg + "s"; b.classList.toggle("cheia", nome !== "exp"); }
+    resp.fimFase = Date.now() + seg * 1000;
+    if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) { } }
+    resp.timer = setTimeout(() => fase((i + 1) % padrao.length), seg * 1000);
+  }
+  function relogio() {
+    const s = document.getElementById("resp-seg"), t = document.getElementById("resp-total");
+    if (s) s.textContent = Math.max(1, Math.ceil((resp.fimFase - Date.now()) / 1000));
+    if (t) t.textContent = mmss(resp.fimTotal - Date.now());
+  }
+  function comecarResp() {
+    resp.ativo = true; resp.terminou = false; resp.fimTotal = Date.now() + resp.min * 60000;
+    desenharResp(); relogio(); resp.relogio = setInterval(relogio, 250);
+    setTimeout(() => fase(0), 60);
+  }
+  function pararResp(terminou) {
+    clearTimeout(resp.timer); clearInterval(resp.relogio); resp.timer = resp.relogio = null;
+    const estava = resp.ativo; resp.ativo = false; resp.terminou = !!terminou;
+    if (resp.aberto && (estava || terminou)) desenharResp();
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && resp.aberto) fecharResp(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-respirar]"); if (b) { e.preventDefault(); abrirResp(b); } });
 
   // ---------- Desenho ----------
   function desenhar(manterFoco) {
@@ -389,7 +537,7 @@
       const campo = document.getElementById("campo-pesquisa");
       let t;
       campo.oninput = (e) => { clearTimeout(t); t = setTimeout(() => { pesquisa = e.target.value; desenhar(true); }, 200); };
-      vista.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { categoria = b.dataset.cat; desenhar(); }));
+      vista.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { categoria = b.dataset.cat === categoria ? "todos" : b.dataset.cat; desenhar(); }));
       vista.querySelectorAll("[data-perfil]").forEach((b) => (b.onclick = () => { perfil = b.dataset.perfil; guardar("perfil", perfil); desenhar(); }));
       vista.querySelectorAll("details.artigo").forEach((d) => d.addEventListener("toggle", () => { if (d.open) abertos.add(d.id); else abertos.delete(d.id); }));
       return;
@@ -439,10 +587,12 @@
   if (sistemaEscuro.addEventListener) sistemaEscuro.addEventListener("change", aplicarTema);
   document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { idioma = b.dataset.lang; guardar("idioma", idioma); desenhar(); }));
   window.addEventListener("hashchange", () => {
+    if (location.hash === "#respirar") { if (!resp.aberto) abrirResp(); return; }
     if (location.hash === "#metas") { vistaAtual = "metas"; desenhar(); }
     else if (location.hash && ARTIGOS.some((a) => a.id === location.hash.slice(1))) irPara(location.hash.slice(1));
   });
   desenhar();
+  if (location.hash === "#respirar") abrirResp();
   if (vistaAtual === "guia" && location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 
   if ("serviceWorker" in navigator) {
