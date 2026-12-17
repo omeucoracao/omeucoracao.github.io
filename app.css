@@ -259,3 +259,32 @@ a { color: var(--link); }
 :root[data-tema="escuro"] .cartao-resp { background: linear-gradient(135deg, #18302D 0%, #24213A 100%); }
 :root[data-tema="escuro"] .respirar { background: linear-gradient(160deg, #12221F 0%, #1D1A2C 55%, #2A1820 100%); }
 @media print { .cartao-resp, .respirar { display: none !important; } }
+
+/* Diário da tensão arterial */
+.pa-form { grid-template-columns: repeat(6, 1fr); }
+.pa-form label { grid-column: span 2; min-width: 0; }
+.pa-form label.largo { grid-column: span 3; }
+.pa-form .btn { grid-column: 1 / -1; }
+.pa-form input { min-width: 0; width: 100%; }
+.pa-diario .m-estado { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; gap: 8px; }
+.pa-diario .m-topo > div:first-child { flex: 1 1 100%; }
+.pa-media { background: var(--sel-bg); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.pa-media p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pa-n { font-size: 0.82rem; color: var(--muted); }
+.pa-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pa-lista li { grid-template-columns: 1.4fr 1fr auto; }
+.pa-lista li .estado { grid-column: 1 / -1; justify-self: start; font-size: 0.75rem; }
+.estado.alta { background: #FBE1DE; color: var(--red); }
+.pa-crise { margin: 0; padding: 10px 12px; border-radius: 12px; background: #FBE1DE; color: var(--red); font-weight: 600; border-left: 5px solid var(--red); }
+.pa-erro { margin: 0; color: var(--red); font-size: 0.85rem; font-weight: 600; }
+.grafico .g-linha.dia { stroke: #7C6FD8; stroke-dasharray: 0; }
+.grafico .g-pt.dia { stroke: #7C6FD8; }
+.grafico .g-pt.dia.fora, .grafico .g-pt.sis.fora { stroke: #D2461F; }
+.g-traco { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; }
+.g-traco.sis { background: var(--accent); }
+.g-traco.dia { background: #7C6FD8; }
+.g-legenda { flex-wrap: wrap; }
+:root[data-tema="escuro"] .estado.alta, :root[data-tema="escuro"] .pa-crise { background: #3A1A1A; color: var(--red-txt); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .estado.alta, :root:not([data-tema="claro"]) .pa-crise { background: #3A1A1A; color: var(--red-txt); } }
+:root[data-tema="escuro"] .grafico .g-linha.dia, :root[data-tema="escuro"] .grafico .g-pt.dia, :root[data-tema="escuro"] .g-traco.dia { stroke: #A99FF0; background: #A99FF0; }
+@media print { .pa-form, .pa-erro { display: none !important; } .pa-media { background: none; border: 1px solid #CCCCCC; } }

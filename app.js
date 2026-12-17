@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.2.0";
+  const VERSAO_APP = "1.3.0";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -59,7 +59,23 @@
       consOk: (d) => `Os seus dados ficam só neste aparelho e não são partilhados. Aceite em ${d}.`,
       notaLdl2: "Se teve um segundo evento em menos de 2 anos, o médico pode propor menos de 40 mg/dL.",
       grupoLip: "Colesterol e gorduras", grupoPa: "Tensão arterial", grupoGlic: "Açúcar no sangue", grupoCorpo: "Peso e cintura", grupoRim: "Rins e inflamação",
-      atualizado: "Guardado"
+      atualizado: "Guardado",
+      paTitulo: "Diário da tensão arterial",
+      paIntro: "Registe aqui cada medição feita em casa, todos os dias ou só na semana antes da consulta. A app calcula a média dos últimos 7 dias e a média de cada semana, que é o que o médico precisa de ver.",
+      paDica: "Como medir: sentado há 5 minutos, 2 medições de manhã (antes dos medicamentos) e 2 à noite, com 1 minuto de intervalo.",
+      paMeta: "menos de 130/80 mmHg (ideal 120–129 / 70–79)",
+      paSis: "Máxima (sistólica)", paDia: "Mínima (diastólica)", paPulso: "Pulso", paHora: "Hora",
+      paErro: "Escreva a máxima e a mínima. A máxima tem de ser maior do que a mínima.",
+      paUltima: "Última medição", paMedia7: "Média dos últimos 7 dias",
+      paMedicoes: (n) => n === 1 ? "1 medição" : n + " medições",
+      paSem7: "Ainda não há medições nos últimos 7 dias.",
+      paAlta: "Tensão alta: fale com o médico",
+      paAltaNota: "Em casa, uma média de 135/85 ou mais é considerada tensão alta.",
+      paCrise: "Valor muito alto (180/120 ou mais). Descanse 5 minutos e meça de novo. Se continuar assim, contacte o médico hoje. Se tiver dor no peito, falta de ar, fraqueza, dificuldade em falar ou alterações da visão, ligue 112.",
+      paSemanas: "Médias por semana", paSemanaDe: (d) => "Semana de " + d,
+      paTodas: "Todas as medições", paSis1: "Máxima", paDia1: "Mínima",
+      paPeriodo: { manha: "manhã", tarde: "tarde", noite: "noite" },
+      paGrafico: (n) => `Médias diárias da tensão arterial em ${n} dias`
     },
     en: {
       app: "omeucoração",
@@ -116,7 +132,23 @@
       consOk: (d) => `Your data stay only on this device and are not shared. Accepted on ${d}.`,
       notaLdl2: "If you had a second event within 2 years, your doctor may suggest below 40 mg/dL.",
       grupoLip: "Cholesterol and fats", grupoPa: "Blood pressure", grupoGlic: "Blood sugar", grupoCorpo: "Weight and waist", grupoRim: "Kidneys and inflammation",
-      atualizado: "Saved"
+      atualizado: "Saved",
+      paTitulo: "Blood pressure diary",
+      paIntro: "Record every home reading here, every day or just in the week before your appointment. The app works out the average of the last 7 days and of each week, which is what your doctor needs to see.",
+      paDica: "How to measure: seated for 5 minutes, 2 readings in the morning (before medicines) and 2 in the evening, 1 minute apart.",
+      paMeta: "below 130/80 mmHg (ideally 120–129 / 70–79)",
+      paSis: "Top (systolic)", paDia: "Bottom (diastolic)", paPulso: "Pulse", paHora: "Time",
+      paErro: "Enter the top and bottom numbers. The top number must be higher than the bottom one.",
+      paUltima: "Latest reading", paMedia7: "Average of the last 7 days",
+      paMedicoes: (n) => n === 1 ? "1 reading" : n + " readings",
+      paSem7: "No readings in the last 7 days yet.",
+      paAlta: "High blood pressure: talk to your doctor",
+      paAltaNota: "At home, an average of 135/85 or more is considered high blood pressure.",
+      paCrise: "Very high reading (180/120 or more). Rest for 5 minutes and measure again. If it stays this high, contact your doctor today. If you have chest pain, shortness of breath, weakness, difficulty speaking or changes in vision, call 112.",
+      paSemanas: "Weekly averages", paSemanaDe: (d) => "Week of " + d,
+      paTodas: "All readings", paSis1: "Top", paDia1: "Bottom",
+      paPeriodo: { manha: "morning", tarde: "afternoon", noite: "evening" },
+      paGrafico: (n) => `Daily average blood pressure over ${n} days`
     }
   };
 
@@ -133,8 +165,6 @@
     { id: "hdl", g: "grupoLip", pt: "Colesterol HDL (não é meta)", en: "HDL cholesterol (not a target)", un: "mg/dL", art: "hdl",
       ge: (s) => (s.sexo === "f" ? 50 : 40) },
     { id: "lpa", g: "grupoLip", pt: "Lipoproteína(a) (uma vez na vida)", en: "Lipoprotein(a) (once in a lifetime)", un: "mg/dL", art: "lpa", lt: () => 50 },
-    { id: "pas", g: "grupoPa", pt: "Tensão sistólica (máxima)", en: "Systolic pressure (top)", un: "mmHg", art: "tensao-meta", lt: () => 130, txt: "120–129" },
-    { id: "pad", g: "grupoPa", pt: "Tensão diastólica (mínima)", en: "Diastolic pressure (bottom)", un: "mmHg", art: "tensao-meta", lt: () => 80, txt: "70–79" },
     { id: "glic", g: "grupoGlic", pt: "Glicose em jejum", en: "Fasting glucose", un: "mg/dL", art: "glicose", lt: (s) => (s.diabetes ? null : 100) },
     { id: "hba1c", g: "grupoGlic", pt: "Hemoglobina glicada (HbA1c)", en: "Glycated haemoglobin (HbA1c)", un: "%", art: "glicose", lt: (s) => (s.diabetes ? 7 : 5.7) },
     { id: "peso", g: "grupoCorpo", pt: "Peso", en: "Weight", un: "kg", art: "peso", imc: true },
@@ -163,6 +193,18 @@
   const abertos = new Set(location.hash && location.hash !== "#metas" ? [location.hash.slice(1)] : []);
   let defs = Object.assign({ risco: "mto", sexo: "m", diabetes: false, altura: "" }, lerJson("defs", {}));
   let valores = lerJson("valores", {});
+  if (valores.pas || valores.pad) {
+    const porData = {};
+    (valores.pas || []).forEach((r) => ((porData[r.d] = porData[r.d] || { s: [], di: [] }).s.push(r.v)));
+    (valores.pad || []).forEach((r) => ((porData[r.d] = porData[r.d] || { s: [], di: [] }).di.push(r.v)));
+    valores.pa = valores.pa || [];
+    Object.keys(porData).forEach((d) => {
+      const g = porData[d], n = Math.max(g.s.length, g.di.length);
+      for (let i = 0; i < n; i++) valores.pa.push({ s: g.s[i] != null ? g.s[i] : null, di: g.di[i] != null ? g.di[i] : null, d, h: "" });
+    });
+    delete valores.pas; delete valores.pad;
+    try { localStorage.setItem("omc-valores", JSON.stringify(valores)); } catch (e) { }
+  }
   let consentimento = ler("consentimento");
   let tema = ler("tema"); // "claro", "escuro" ou null (segue o telemóvel)
   const sistemaEscuro = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
@@ -184,7 +226,9 @@
   const normalizar = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const INDICE = Object.fromEntries(ARTIGOS.map((a) => [a.id, normalizar([a.pt.p, ...a.pt.r, ...a.pt.l, a.en.p, ...a.en.r, ...a.en.l].join(" "))]));
   const num = (x) => idioma === "pt" ? String(x).replace(".", ",") : String(x);
-  const hoje = () => new Date().toISOString().slice(0, 10);
+  const dLocal = (t) => { const z = new Date(t); return `${z.getFullYear()}-${String(z.getMonth() + 1).padStart(2, "0")}-${String(z.getDate()).padStart(2, "0")}`; };
+  const hoje = () => dLocal(Date.now());
+  const agoraHora = () => { const z = new Date(); return `${String(z.getHours()).padStart(2, "0")}:${String(z.getMinutes()).padStart(2, "0")}`; };
   const dataTxt = (d) => { const [a, m, dd] = d.split("-"); return `${dd}/${m}/${a}`; };
 
   function filtrados() {
@@ -344,6 +388,95 @@
     return `<div class="g-caixa"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.grafico(pts.length, dataTxt(pts[0].d), dataTxt(pts[pts.length - 1].d)))}">${zona}${linhas}<path class="g-linha" d="${caminho}"/>${pontos}${rotulos}</svg>${legenda}</div>`;
   }
 
+  // ---------- Diário da tensão arterial ----------
+  const chavePa = (r) => r.d + " " + (r.h || "");
+  const regsPa = () => (valores.pa || []).slice().sort((a, b) => chavePa(b).localeCompare(chavePa(a)));
+  const media = (arr) => { const v = arr.filter((n) => n != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const paTxt = (s, di) => `${s == null ? "–" : s}/${di == null ? "–" : di}`;
+  function avaliarPa(s, di) {
+    if (s == null && di == null) return null;
+    if ((s != null && s >= 135) || (di != null && di >= 85)) return "alta";
+    if ((s != null && s >= 130) || (di != null && di >= 80)) return "fora";
+    return "ok";
+  }
+  function estadoPa(s, di) {
+    const x = u(), a = avaliarPa(s, di);
+    if (!a) return "";
+    return `<span class="estado ${a === "ok" ? "ok" : "fora"}${a === "alta" ? " alta" : ""}">${a === "ok" ? x.naMeta : a === "alta" ? x.paAlta : x.foraMeta}</span>`;
+  }
+  const periodo = (h) => { if (!h) return ""; const hh = parseInt(h, 10); return u().paPeriodo[hh < 12 ? "manha" : hh < 18 ? "tarde" : "noite"]; };
+  function segundaFeira(d) { const z = new Date(d + "T12:00:00"); z.setDate(z.getDate() - ((z.getDay() + 6) % 7)); return dLocal(z); }
+  function graficoPa(regs) {
+    const x = u();
+    const dias = {};
+    regs.forEach((r) => ((dias[r.d] = dias[r.d] || []).push(r)));
+    const pts = Object.keys(dias).sort().slice(-60).map((d) => ({ d, s: media(dias[d].map((r) => r.s)), di: media(dias[d].map((r) => r.di)) }));
+    if (pts.length < 2) return "";
+    const vals = pts.flatMap((p) => [p.s, p.di]).filter((v) => v != null).concat([130, 80]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.12 || 5; lo -= pad; hi += pad;
+    const W = 320, H = 150, L = 8, R = 8, T = 10, B = 22;
+    const X = (i) => L + (i * (W - L - R)) / (pts.length - 1);
+    const Y = (v) => T + ((hi - v) * (H - T - B)) / (hi - lo);
+    const linhaMeta = (v) => `<line class="g-meta" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`;
+    const serie = (k, cls) => {
+      const p = pts.map((q, i) => ({ i, v: q[k] })).filter((q) => q.v != null);
+      if (!p.length) return "";
+      const caminho = p.map((q, j) => `${j ? "L" : "M"}${X(q.i).toFixed(1)} ${Y(q.v).toFixed(1)}`).join(" ");
+      const lim = k === "s" ? 130 : 80;
+      const circ = p.map((q) => `<circle class="g-pt ${q.v < lim ? "ok" : "fora"} ${cls}" cx="${X(q.i).toFixed(1)}" cy="${Y(q.v).toFixed(1)}" r="3.5"><title>${dataTxt(pts[q.i].d)}: ${q.v} mmHg</title></circle>`).join("");
+      const ult = p[p.length - 1];
+      return `<path class="g-linha ${cls}" d="${caminho}"/>${circ}<text class="g-val" x="${X(ult.i).toFixed(1)}" y="${(Y(ult.v) + (k === "s" ? -8 : 16)).toFixed(1)}" text-anchor="end">${ult.v}</text>`;
+    };
+    const rotulos = `<text class="g-data" x="${L}" y="${H - 6}">${dataTxt(pts[0].d)}</text><text class="g-data" x="${W - R}" y="${H - 6}" text-anchor="end">${dataTxt(pts[pts.length - 1].d)}</text>`;
+    const legenda = `<p class="g-legenda"><span class="g-traco sis"></span>${x.paSis1} <span class="g-traco dia"></span>${x.paDia1} <span class="g-amostra"></span>${x.metaLinha} 130/80</p>`;
+    return `<div class="g-caixa"><svg class="grafico pa" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.paGrafico(pts.length))}">${linhaMeta(130)}${linhaMeta(80)}${serie("s", "sis")}${serie("di", "dia")}${rotulos}</svg>${legenda}</div>`;
+  }
+  function htmlTensao() {
+    const x = u();
+    const regs = regsPa();
+    const ult = regs[0];
+    const limite7 = dLocal(Date.now() - 6 * 864e5);
+    const r7 = regs.filter((r) => r.d >= limite7);
+    const m7 = { s: media(r7.map((r) => r.s)), di: media(r7.map((r) => r.di)) };
+    const crise = ult && ((ult.s != null && ult.s >= 180) || (ult.di != null && ult.di >= 120));
+    const semanas = {};
+    regs.forEach((r) => ((semanas[segundaFeira(r.d)] = semanas[segundaFeira(r.d)] || []).push(r)));
+    const listaSem = Object.keys(semanas).sort().reverse().map((k) => {
+      const g = semanas[k], s = media(g.map((r) => r.s)), di = media(g.map((r) => r.di));
+      return `<li><span>${x.paSemanaDe(dataTxt(k))}</span><span class="pa-num">${paTxt(s, di)}</span><span class="pa-n">${x.paMedicoes(g.length)}</span>${estadoPa(s, di)}</li>`;
+    }).join("");
+    const listaTodas = regs.map((r, i) => `<li><span>${dataTxt(r.d)}${r.h ? ` · ${r.h} <small>(${periodo(r.h)})</small>` : ""}</span><span class="pa-num">${paTxt(r.s, r.di)}${r.p ? ` <small>· ${r.p} bpm</small>` : ""}</span><button type="button" class="btn texto mini" data-apagar-pa="${i}">${x.apagar}</button></li>`).join("");
+    return `
+      <div class="marcador pa-diario" data-m="pa">
+        <div class="m-topo">
+          <div><p class="m-nome">${x.paTitulo}</p><p class="m-meta">${x.meta}: ${x.paMeta}</p></div>
+          <div class="m-estado">${ult ? `<span class="valor-ult">${paTxt(ult.s, ult.di)} <small>mmHg</small></span>${estadoPa(ult.s, ult.di)}<span class="data-ult">${x.paUltima}: ${dataTxt(ult.d)}${ult.h ? " " + ult.h : ""}</span>` : `<span class="estado vazio-e">${x.semValor}</span>`}</div>
+        </div>
+        <p class="ajuda">${x.paIntro}</p>
+        ${crise ? `<p class="pa-crise" role="alert">${x.paCrise}</p>` : ""}
+        ${regs.length ? `<div class="pa-media">
+          <p class="rotulo">${x.paMedia7}</p>
+          ${r7.length ? `<p><span class="valor-ult">${paTxt(m7.s, m7.di)} <small>mmHg</small></span> ${estadoPa(m7.s, m7.di)} <span class="pa-n">${x.paMedicoes(r7.length)}</span></p>` : `<p class="pa-n">${x.paSem7}</p>`}
+          <p class="pa-n">${x.paAltaNota}</p>
+        </div>` : ""}
+        ${graficoPa(regs)}
+        <div class="m-form pa-form">
+          <label><span>${x.paSis}</span><input type="number" inputmode="numeric" min="50" max="300" id="pa-s"></label>
+          <label><span>${x.paDia}</span><input type="number" inputmode="numeric" min="30" max="200" id="pa-di"></label>
+          <label><span>${x.paPulso}</span><input type="number" inputmode="numeric" min="20" max="250" id="pa-p"></label>
+          <label class="largo"><span>${x.data}</span><input type="date" value="${hoje()}" max="${hoje()}" id="pa-d"></label>
+          <label class="largo"><span>${x.paHora}</span><input type="time" value="${agoraHora()}" id="pa-h"></label>
+          <button type="button" class="btn pequeno" id="pa-guardar">${x.guardar}</button>
+        </div>
+        <p class="pa-erro" id="pa-erro" role="alert" hidden>${x.paErro}</p>
+        <p class="nota">${x.paDica}</p>
+        ${regs.length ? `<details class="hist" open><summary>${x.paSemanas}</summary><ul class="pa-lista">${listaSem}</ul></details>
+        <details class="hist" data-hist="pa"><summary>${x.paTodas} (${regs.length})</summary><ul class="pa-lista">${listaTodas}</ul></details>` : ""}
+        <a class="saber" href="#tensao-meta" data-ir="tensao-meta">${x.saberMais} ›</a>
+      </div>`;
+  }
+
   function htmlMetas() {
     const x = u();
     const linha = (m) => {
@@ -399,7 +532,7 @@
         </div>
         <label class="check"><input id="chk-diab" type="checkbox" ${defs.diabetes ? "checked" : ""}> ${x.diabetes}</label>
       </section>
-      ${GRUPOS.map((g) => `<h2 class="tit-cat">${x[g]}</h2><section class="lista">${MARCADORES.filter((m) => m.g === g).map(linha).join("")}</section>`).join("")}
+      ${GRUPOS.map((g) => `<h2 class="tit-cat">${x[g]}</h2><section class="lista">${g === "grupoPa" ? htmlTensao() : MARCADORES.filter((m) => m.g === g).map(linha).join("")}</section>`).join("")}
       <div class="acoes-metas">
         <button type="button" class="btn sec" id="btn-imprimir">${x.imprimir}</button>
         <button type="button" class="btn texto perigo" id="btn-apagar-tudo">${confirmarApagarTudo ? x.confirmarApagar : x.apagarTudo}</button>
@@ -568,6 +701,25 @@
       valores[id] = (valores[id] || []).filter((r) => r !== alvo);
       gravarValores(); desenhar();
       const h = vista.querySelector(`[data-m="${id}"] details.hist`); if (h) h.open = true;
+    }));
+    document.getElementById("pa-guardar").onclick = () => {
+      const lerN = (id) => { const v = parseInt(document.getElementById(id).value, 10); return isFinite(v) ? v : null; };
+      const s = lerN("pa-s"), di = lerN("pa-di"), p = lerN("pa-p");
+      if (s == null || di == null || s <= di || s < 50 || s > 300 || di < 30 || di > 200) {
+        document.getElementById("pa-erro").hidden = false; document.getElementById(s == null || s < 50 || s > 300 ? "pa-s" : "pa-di").focus(); return;
+      }
+      const dv = document.getElementById("pa-d").value, hv = document.getElementById("pa-h").value;
+      const reg = { s, di, d: /^\d{4}-\d{2}-\d{2}$/.test(dv) ? dv : hoje(), h: /^\d{2}:\d{2}$/.test(hv) ? hv : agoraHora() };
+      if (p != null && p >= 20 && p <= 250) reg.p = p;
+      (valores.pa = valores.pa || []).push(reg);
+      gravarValores(); confirmarApagarTudo = false; desenhar();
+      const el = vista.querySelector('[data-m="pa"] .m-estado'); if (el) el.classList.add("pulsar");
+    };
+    vista.querySelectorAll("[data-apagar-pa]").forEach((b) => (b.onclick = () => {
+      const alvo = regsPa()[+b.dataset.apagarPa];
+      valores.pa = (valores.pa || []).filter((r) => r !== alvo);
+      gravarValores(); desenhar();
+      const h = vista.querySelector('[data-hist="pa"]'); if (h) h.open = true;
     }));
     vista.querySelectorAll("[data-ir]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); irPara(a.dataset.ir); }));
     document.getElementById("btn-imprimir").onclick = () => { vista.querySelectorAll("details.hist").forEach((d) => (d.open = true)); window.print(); };

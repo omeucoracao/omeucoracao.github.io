@@ -1,5 +1,5 @@
 // Service worker: guarda a app e o conteúdo para funcionar sem internet. Mudar VERSAO a cada publicação.
-const VERSAO = "v10";
+const VERSAO = "v11";
 const CACHE = "omc-" + VERSAO;
 const FICHEIROS = ["./", "./index.html", "./app.css", "./app.js", "./conteudo.js", "./icones.js", "./privacidade.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/logo-emblema.png", "./icons/fundo-topo.svg", "./icons/apple-touch-icon.png"];
