@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.5";
+  const VERSAO_APP = "1.0.6";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -37,6 +37,12 @@
       meta: "Meta", naMeta: "Na meta", foraMeta: "Acima da meta", abaixoMeta: "Abaixo do desejável", semMeta: "Sem meta definida",
       semValor: "Ainda sem registos", saberMais: "Saber mais", imprimir: "Imprimir ou guardar em PDF",
       apagarTudo: "Apagar todos os registos", confirmarApagar: "Toque de novo para confirmar",
+      consTitulo: "Antes de começar: os seus dados",
+      consTexto: "Nesta secção vai escrever dados pessoais de saúde, como valores de análises, tensão arterial, peso, altura e sexo.",
+      consLista: ["Ficam guardados apenas neste telemóvel ou navegador.", "Não são enviados ao autor nem partilhados com ninguém, e não são usados para publicidade.", "Pode apagá-los a qualquer momento com o botão «Apagar todos os registos», o que retira também esta aceitação."],
+      consAceito: "Ao tocar em «Compreendo e aceito», declara que compreende e aceita introduzir e guardar estes dados pessoais neste aparelho, nos termos da política de privacidade e do RGPD, e que eles não serão partilhados.",
+      consBotao: "Compreendo e aceito",
+      consOk: (d) => `Os seus dados ficam só neste aparelho e não são partilhados. Aceite em ${d}.`,
       notaLdl2: "Se teve um segundo evento em menos de 2 anos, o médico pode propor menos de 40 mg/dL.",
       grupoLip: "Colesterol e gorduras", grupoPa: "Tensão arterial", grupoGlic: "Açúcar no sangue", grupoCorpo: "Peso e cintura", grupoRim: "Rins e inflamação",
       atualizado: "Guardado"
@@ -74,6 +80,12 @@
       meta: "Target", naMeta: "On target", foraMeta: "Above target", abaixoMeta: "Below desirable", semMeta: "No set target",
       semValor: "No entries yet", saberMais: "Learn more", imprimir: "Print or save as PDF",
       apagarTudo: "Delete all entries", confirmarApagar: "Tap again to confirm",
+      consTitulo: "Before you start: your data",
+      consTexto: "In this section you will enter personal health data, such as test results, blood pressure, weight, height and sex.",
+      consLista: ["They are stored only on this phone or browser.", "They are not sent to the author or shared with anyone, and are not used for advertising.", "You can delete them at any time with the “Delete all entries” button, which also withdraws this acceptance."],
+      consAceito: "By tapping “I understand and accept”, you confirm that you understand and accept entering and storing this personal data on this device, under the privacy policy and the GDPR, and that it will not be shared.",
+      consBotao: "I understand and accept",
+      consOk: (d) => `Your data stay only on this device and are not shared. Accepted on ${d}.`,
       notaLdl2: "If you had a second event within 2 years, your doctor may suggest below 40 mg/dL.",
       grupoLip: "Cholesterol and fats", grupoPa: "Blood pressure", grupoGlic: "Blood sugar", grupoCorpo: "Weight and waist", grupoRim: "Kidneys and inflammation",
       atualizado: "Saved"
@@ -117,6 +129,7 @@
   const abertos = new Set(location.hash && location.hash !== "#metas" ? [location.hash.slice(1)] : []);
   let defs = Object.assign({ risco: "mto", sexo: "m", diabetes: false, altura: "" }, lerJson("defs", {}));
   let valores = lerJson("valores", {});
+  let consentimento = ler("consentimento");
   let confirmarApagarTudo = false;
 
   const vista = document.getElementById("vista");
@@ -273,8 +286,20 @@
           <a class="saber" href="#${m.art}" data-ir="${m.art}">${x.saberMais} ›</a>
         </div>`;
     };
+    const abertura = `<section class="abertura"><h1>${x.metasTitulo}</h1><p>${x.metasIntro}</p></section>`;
+    if (!consentimento) return `
+      ${abertura}
+      <section class="cartao consent" aria-labelledby="cons-tit">
+        <h2 id="cons-tit">${x.consTitulo}</h2>
+        <p>${x.consTexto}</p>
+        <ul>${x.consLista.map((t) => `<li>${t}</li>`).join("")}</ul>
+        <p class="ajuda">${x.consAceito}</p>
+        <button type="button" class="btn" id="btn-aceitar">${x.consBotao}</button>
+        <a href="privacidade.html#${idioma}">${x.privacidade}</a>
+      </section>`;
     return `
-      <section class="abertura"><h1>${x.metasTitulo}</h1><p>${x.metasIntro}</p></section>
+      ${abertura}
+      <p class="consent-ok">${x.consOk(dataTxt(consentimento))} <a href="privacidade.html#${idioma}">${x.privacidade}</a></p>
       <section class="cartao defs">
         <label class="rotulo" for="sel-risco">${x.risco}</label>
         <select id="sel-risco">${["mto", "alto", "mod", "baixo"].map((r) => `<option value="${r}" ${defs.risco === r ? "selected" : ""}>${esc(x.riscos[r])}</option>`).join("")}</select>
@@ -355,6 +380,10 @@
       return;
     }
 
+    if (!consentimento) {
+      document.getElementById("btn-aceitar").onclick = () => { consentimento = hoje(); guardar("consentimento", consentimento); desenhar(); window.scrollTo(0, 0); };
+      return;
+    }
     document.getElementById("sel-risco").onchange = (e) => { defs.risco = e.target.value; gravarDefs(); desenhar(); };
     document.getElementById("sel-sexo").onchange = (e) => { defs.sexo = e.target.value; gravarDefs(); desenhar(); };
     document.getElementById("chk-diab").onchange = (e) => { defs.diabetes = e.target.checked; gravarDefs(); desenhar(); };
@@ -381,7 +410,10 @@
     document.getElementById("btn-imprimir").onclick = () => { vista.querySelectorAll("details.hist").forEach((d) => (d.open = true)); window.print(); };
     document.getElementById("btn-apagar-tudo").onclick = () => {
       if (!confirmarApagarTudo) { confirmarApagarTudo = true; desenhar(); return; }
-      valores = {}; gravarValores(); confirmarApagarTudo = false; desenhar();
+      valores = {}; gravarValores(); confirmarApagarTudo = false;
+      consentimento = null; defs = { risco: "mto", sexo: "m", diabetes: false, altura: "" };
+      try { localStorage.removeItem("omc-consentimento"); localStorage.removeItem("omc-defs"); } catch (e) { }
+      desenhar(); window.scrollTo(0, 0);
     };
   }
 

@@ -55,6 +55,10 @@ a { color: var(--link); }
 
 .cartao { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .cartao.instalar { background: var(--soft); border-color: transparent; }
+.cartao.consent { border: 2px solid var(--accent); }
+.cartao.consent h2 { margin: 0; font-size: 1.15rem; }
+.cartao.consent ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.consent-ok { background: var(--soft); border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; }
 .inst-botoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 12px; border: 0;
@@ -153,7 +157,7 @@ a { color: var(--link); }
 .rodape-marca strong { color: var(--accent); }
 
 @media print {
-  .topo, .faixa-urgencia, .separadores, .m-form, .acoes-metas, .saber, .instalar, .rodape, .hist summary { display: none !important; }
+  .topo, .faixa-urgencia, .separadores, .m-form, .acoes-metas, .saber, .instalar, .rodape, .hist summary, .consent-ok { display: none !important; }
   .hist ul { display: flex !important; }
   body { background: #FFFFFF; color: #000000; }
   .marcador, .cartao { break-inside: avoid; border-color: #CCCCCC; }
