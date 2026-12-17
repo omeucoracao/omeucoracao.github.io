@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.2";
+  const VERSAO_APP = "1.0.3";
   const UI = {
     pt: {
       app: "omeucoração",
