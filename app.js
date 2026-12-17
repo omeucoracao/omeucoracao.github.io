@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.4";
+  const VERSAO_APP = "1.0.5";
   const UI = {
     pt: {
       app: "omeucoração",
@@ -18,7 +18,7 @@
       desenvolvido: "Desenvolvido por João Martins",
       direitos: "© 2026 João Martins. Todos os direitos reservados.",
       sobre: "Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
-      privacidade: "Política de privacidade", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
+      privacidade: "Privacidade e RGPD", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
       instTitulo: "Instale a app no telemóvel", instBotao: "Instalar app", instFechar: "Agora não",
       instAndroid: "Toque em “Instalar app”. A app fica no ecrã principal e funciona sem internet.",
       instAndroidManual: "No Chrome, toque no menu ⋮ (canto superior direito) e escolha “Instalar app” ou “Adicionar ao ecrã principal”.",
@@ -56,7 +56,7 @@
       desenvolvido: "Developed by João Martins",
       direitos: "© 2026 João Martins. All rights reserved.",
       sobre: "Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
-      privacidade: "Privacy policy", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
+      privacidade: "Privacy and GDPR", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
       instTitulo: "Install the app on your phone", instBotao: "Install app", instFechar: "Not now",
       instAndroid: "Tap “Install app”. The app goes on your home screen and works offline.",
       instAndroidManual: "In Chrome, tap the ⋮ menu (top right) and choose “Install app” or “Add to Home screen”.",
