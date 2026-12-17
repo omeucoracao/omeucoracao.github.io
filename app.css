@@ -41,7 +41,7 @@ a { color: var(--link); }
 .marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .marca-logo { width: 40px; height: 40px; flex: 0 0 auto; }
 .marca-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
-.marca-txt span { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marca-txt span { font-weight: 800; font-size: 1.15rem; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .marca-txt small { color: var(--accent); font-weight: 700; font-size: 0.82rem; }
 .idiomas { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; }
 .idiomas button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; cursor: pointer; min-height: 36px; }
@@ -160,5 +160,4 @@ a { color: var(--link); }
 }
 
 /* Autoria */
-.abertura p.assinatura { color: var(--accent); font-weight: 700; }
 .desenvolvido { color: var(--ink); font-weight: 700; font-size: 0.95rem; }

@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.0.1";
+  const VERSAO_APP = "1.0.2";
   const UI = {
     pt: {
-      marca: "Osteopata João Martins", app: "omeucoração",
+      app: "omeucoração",
       titulo: "O seu coração, com base na ciência",
       intro: "Prevenção do enfarte e cuidados depois de um enfarte, stent ou bypass: sintomas, medicamentos, alimentação, álcool, tabaco, suplementos, exercício e análises. Com base nas diretrizes das sociedades europeia (ESC) e americanas (ACC/AHA) de cardiologia e nos melhores estudos.",
       emergencia: "Emergência", ligar112: "Ligar 112", sns: "SNS 24", numSns: "808 24 24 24",
@@ -15,7 +15,7 @@
       fontes: "Fontes",
       n112: "Ligar 112", nUrg: "Urgência hoje", nMed: "Falar com o médico em breve",
       aviso: "Informação educativa, baseada em diretrizes clínicas e evidência científica. Não faz diagnósticos, não é um dispositivo médico e não substitui o cardiologista, o médico de família ou uma consulta. Nunca altere nem pare medicamentos sem falar com o seu médico.",
-      por: "Por João Martins, Osteopata", desenvolvido: "Desenvolvido por João Martins, Osteopata",
+      desenvolvido: "Desenvolvido por João Martins",
       sobre: "Conteúdo revisto em dezembro de 2026 com base nas diretrizes ESC (2019 a 2026), ACC/AHA (2023 a 2026), OMS e estudos publicados.",
       privacidade: "Política de privacidade", resultados: (n) => n === 1 ? "1 resposta" : n + " respostas",
       instTitulo: "Instale a app no telemóvel", instBotao: "Instalar app", instFechar: "Agora não",
@@ -41,7 +41,7 @@
       atualizado: "Guardado"
     },
     en: {
-      marca: "João Martins, Osteopath", app: "omeucoração · my heart",
+      app: "omeucoração",
       titulo: "Your heart, guided by science",
       intro: "Heart attack prevention and care after a heart attack, stent or bypass: symptoms, medicines, food, alcohol, smoking, supplements, exercise and blood tests. Based on European (ESC) and American (ACC/AHA) cardiology guidelines and the best studies.",
       emergencia: "Emergency", ligar112: "Call 112", sns: "Health advice", numSns: "SNS 24 (Portugal) 808 24 24 24",
@@ -52,7 +52,7 @@
       fontes: "Sources",
       n112: "Call emergency services", nUrg: "Emergency department today", nMed: "See your doctor soon",
       aviso: "Educational information based on clinical guidelines and scientific evidence. It does not diagnose, is not a medical device and does not replace your cardiologist, GP or a consultation. Never change or stop medicines without talking to your doctor.",
-      por: "By João Martins, Osteopath", desenvolvido: "Developed by João Martins, Osteopath",
+      desenvolvido: "Developed by João Martins",
       sobre: "Content reviewed in December 2026 based on ESC (2019 to 2026), ACC/AHA (2023 to 2026) and WHO guidelines and published studies.",
       privacidade: "Privacy policy", resultados: (n) => n === 1 ? "1 answer" : n + " answers",
       instTitulo: "Install the app on your phone", instBotao: "Install app", instFechar: "Not now",
@@ -295,14 +295,13 @@
   function desenhar(manterFoco) {
     const x = u();
     document.documentElement.lang = idioma === "pt" ? "pt-PT" : "en";
-    document.title = `${x.marca} · ${x.app}`;
-    document.getElementById("nome-marca").textContent = x.marca;
+    document.title = x.app;
     document.getElementById("nome-app").textContent = x.app;
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
 
     vista.innerHTML = `
       ${cartaoInstalar()}
-      ${vistaAtual === "guia" ? `<section class="abertura"><h1>${x.titulo}</h1><p class="assinatura">${x.por}</p><p>${x.intro}</p></section>` : ""}
+      ${vistaAtual === "guia" ? `<section class="abertura"><h1>${x.titulo}</h1><p>${x.intro}</p></section>` : ""}
       <section class="faixa-urgencia" aria-label="${x.emergencia}">
         <a class="btn b112" href="tel:112">${x.ligar112}</a>
         <a class="btn bsns" href="tel:808242424">${x.sns} · ${x.numSns}</a>
@@ -315,7 +314,7 @@
       <p class="aviso-final">${x.aviso}</p>`;
 
     document.getElementById("rodape").innerHTML = `
-      <div class="rodape-marca"><img src="icons/logo-emblema.png" alt="" width="40" height="40"><div><strong>omeucoração</strong><br>${esc(x.marca)}</div></div>
+      <div class="rodape-marca"><img src="icons/logo-emblema.png" alt="" width="40" height="40"><strong>omeucoração</strong></div>
       <p class="desenvolvido">${x.desenvolvido}</p>
       <p>${x.sobre}</p>
       <p><a href="privacidade.html#${idioma}">${x.privacidade}</a> · v${VERSAO_APP}</p>`;
