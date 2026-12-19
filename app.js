@@ -1,14 +1,14 @@
 (function () {
   "use strict";
 
-  const VERSAO_APP = "1.3.0";
+  const VERSAO_APP = "1.4.0";
   const UI = {
     pt: {
       app: "omeucoração",
       titulo: "O seu coração, com base na ciência",
       intro: "Prevenção do enfarte e cuidados depois de um enfarte, stent ou bypass: sintomas, medicamentos, alimentação, álcool, tabaco, suplementos, exercício e análises. Com base nas diretrizes das sociedades europeia (ESC) e americanas (ACC/AHA) de cardiologia e nos melhores estudos.",
       emergencia: "Emergência", ligar112: "Ligar 112", sns: "SNS 24", numSns: "808 24 24 24",
-      tabGuia: "Perguntas", tabMetas: "As minhas análises",
+      tabGuia: "Perguntas", tabPainel: "Painel", tabMetas: "Análises",
       pesquisa: "Pesquisar", placeholder: "Escreva, por exemplo: dor no peito, sal, ómega-3, LDL…",
       perfil: "Para quem", todosPerfis: "Todos", temas: "Temas", todos: "Todos",
       semResultados: "Não encontrámos respostas para esta pesquisa. Experimente outras palavras ou veja os temas. Em caso de dúvida, fale com o seu médico ou ligue SNS 24 (808 24 24 24).",
@@ -52,8 +52,8 @@
       respAviso: "Respire pelo nariz, sem forçar. Se sentir tonturas, pare e respire normalmente. Se tiver dor no peito, ligue 112.",
       grafico: (n, a, b) => `Evolução: ${n} registos, de ${a} a ${b}`, metaLinha: "meta", zonaMeta: "Zona da meta",
       consTitulo: "Antes de começar: os seus dados",
-      consTexto: "Nesta secção vai escrever dados pessoais de saúde, como valores de análises, tensão arterial, peso, altura e sexo.",
-      consLista: ["Ficam guardados apenas neste telemóvel ou navegador.", "Não são enviados ao autor nem partilhados com ninguém, e não são usados para publicidade.", "Pode apagá-los a qualquer momento com o botão «Apagar todos os registos», o que retira também esta aceitação."],
+      consTexto: "No «Painel» e em «Análises» vai escrever dados pessoais de saúde: valores de análises, tensão arterial, peso, altura, sexo, tabaco, atividade física, medicação e perguntas para o médico.",
+      consLista: ["Ficam guardados apenas neste telemóvel ou navegador.", "Não são enviados ao autor nem partilhados com ninguém, e não são usados para publicidade. Só saem daqui se for você a partilhar o resumo ou a criar lembretes no calendário.", "Pode apagá-los a qualquer momento com o botão «Apagar todos os registos», o que retira também esta aceitação."],
       consAceito: "Ao tocar em «Compreendo e aceito», declara que compreende e aceita introduzir e guardar estes dados pessoais neste aparelho, nos termos da política de privacidade e do RGPD, e que eles não serão partilhados.",
       consBotao: "Compreendo e aceito",
       consOk: (d) => `Os seus dados ficam só neste aparelho e não são partilhados. Aceite em ${d}.`,
@@ -82,7 +82,7 @@
       titulo: "Your heart, guided by science",
       intro: "Heart attack prevention and care after a heart attack, stent or bypass: symptoms, medicines, food, alcohol, smoking, supplements, exercise and blood tests. Based on European (ESC) and American (ACC/AHA) cardiology guidelines and the best studies.",
       emergencia: "Emergency", ligar112: "Call 112", sns: "Health advice", numSns: "SNS 24 (Portugal) 808 24 24 24",
-      tabGuia: "Questions", tabMetas: "My test results",
+      tabGuia: "Questions", tabPainel: "Dashboard", tabMetas: "Results",
       pesquisa: "Search", placeholder: "Type, for example: chest pain, salt, omega-3, LDL…",
       perfil: "For whom", todosPerfis: "Everyone", temas: "Topics", todos: "All",
       semResultados: "We could not find answers for this search. Try other words or browse the topics. If in doubt, talk to your doctor or call your local health advice line.",
@@ -125,8 +125,8 @@
       respAviso: "Breathe through your nose, without forcing. If you feel dizzy, stop and breathe normally. If you have chest pain, call emergency services.",
       grafico: (n, a, b) => `Trend: ${n} entries, from ${a} to ${b}`, metaLinha: "target", zonaMeta: "Target zone",
       consTitulo: "Before you start: your data",
-      consTexto: "In this section you will enter personal health data, such as test results, blood pressure, weight, height and sex.",
-      consLista: ["They are stored only on this phone or browser.", "They are not sent to the author or shared with anyone, and are not used for advertising.", "You can delete them at any time with the “Delete all entries” button, which also withdraws this acceptance."],
+      consTexto: "Under “Dashboard” and “Results” you will enter personal health data: test results, blood pressure, weight, height, sex, smoking, physical activity, medicines and questions for your doctor.",
+      consLista: ["They are stored only on this phone or browser.", "They are not sent to the author or shared with anyone, and are not used for advertising. They only leave it if you choose to share the summary or create calendar reminders.", "You can delete them at any time with the “Delete all entries” button, which also withdraws this acceptance."],
       consAceito: "By tapping “I understand and accept”, you confirm that you understand and accept entering and storing this personal data on this device, under the privacy policy and the GDPR, and that it will not be shared.",
       consBotao: "I understand and accept",
       consOk: (d) => `Your data stay only on this device and are not shared. Accepted on ${d}.`,
@@ -189,8 +189,8 @@
   let categoria = "todos";
   let perfil = ler("perfil") || "todos";
   let pesquisa = "";
-  let vistaAtual = location.hash === "#metas" ? "metas" : "guia";
-  const abertos = new Set(location.hash && location.hash !== "#metas" ? [location.hash.slice(1)] : []);
+  let vistaAtual = location.hash === "#metas" ? "metas" : ["#painel", "#e-se", "#medicacao", "#consulta"].includes(location.hash) ? "painel" : "guia";
+  const abertos = new Set(location.hash && vistaAtual === "guia" ? [location.hash.slice(1)] : []);
   let defs = Object.assign({ risco: "mto", sexo: "m", diabetes: false, altura: "" }, lerJson("defs", {}));
   let valores = lerJson("valores", {});
   if (valores.pas || valores.pad) {
@@ -206,6 +206,7 @@
     try { localStorage.setItem("omc-valores", JSON.stringify(valores)); } catch (e) { }
   }
   let consentimento = ler("consentimento");
+  const consentidoPainel = () => !!consentimento && ler("consentimento-v") === "2"; // a versão 2 inclui hábitos, medicação e perguntas
   let tema = ler("tema"); // "claro", "escuro" ou null (segue o telemóvel)
   const sistemaEscuro = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
   const ICONE_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -309,6 +310,7 @@
         <span class="resp-txt"><strong>${x.respCartaoTit}</strong><span>${x.respCartaoSub}</span></span>
         <span class="resp-seta" aria-hidden="true">›</span>
       </button>
+      ${painel.cartao()}
       <section class="pesquisa">
         <label class="rotulo" for="campo-pesquisa">${x.pesquisa}</label>
         <input id="campo-pesquisa" type="search" autocomplete="off" placeholder="${x.placeholder}" value="${esc(pesquisa)}">
@@ -477,6 +479,21 @@
       </div>`;
   }
 
+  function htmlConsent() {
+    const x = u();
+    return `<section class="cartao consent" aria-labelledby="cons-tit">
+        <h2 id="cons-tit">${x.consTitulo}</h2>
+        <p>${x.consTexto}</p>
+        <ul>${x.consLista.map((t) => `<li>${t}</li>`).join("")}</ul>
+        <p class="ajuda">${x.consAceito}</p>
+        <button type="button" class="btn" id="btn-aceitar">${x.consBotao}</button>
+        <a href="privacidade.html#${idioma}">${x.privacidade}</a>
+      </section>`;
+  }
+  function ligarConsent() {
+    document.getElementById("btn-aceitar").onclick = () => { consentimento = hoje(); guardar("consentimento", consentimento); guardar("consentimento-v", "2"); desenhar(); window.scrollTo(0, 0); };
+  }
+  const htmlApagarTudo = () => `<button type="button" class="btn texto perigo" id="btn-apagar-tudo">${confirmarApagarTudo ? u().confirmarApagar : u().apagarTudo}</button>`;
   function htmlMetas() {
     const x = u();
     const linha = (m) => {
@@ -510,14 +527,7 @@
     const abertura = `<section class="abertura"><h1>${x.metasTitulo}</h1><p>${x.metasIntro}</p></section>`;
     if (!consentimento) return `
       ${abertura}
-      <section class="cartao consent" aria-labelledby="cons-tit">
-        <h2 id="cons-tit">${x.consTitulo}</h2>
-        <p>${x.consTexto}</p>
-        <ul>${x.consLista.map((t) => `<li>${t}</li>`).join("")}</ul>
-        <p class="ajuda">${x.consAceito}</p>
-        <button type="button" class="btn" id="btn-aceitar">${x.consBotao}</button>
-        <a href="privacidade.html#${idioma}">${x.privacidade}</a>
-      </section>`;
+      ${htmlConsent()}`;
     return `
       ${abertura}
       <p class="consent-ok">${x.consOk(dataTxt(consentimento))} <a href="privacidade.html#${idioma}">${x.privacidade}</a></p>
@@ -535,7 +545,7 @@
       ${GRUPOS.map((g) => `<h2 class="tit-cat">${x[g]}</h2><section class="lista">${g === "grupoPa" ? htmlTensao() : MARCADORES.filter((m) => m.g === g).map(linha).join("")}</section>`).join("")}
       <div class="acoes-metas">
         <button type="button" class="btn sec" id="btn-imprimir">${x.imprimir}</button>
-        <button type="button" class="btn texto perigo" id="btn-apagar-tudo">${confirmarApagarTudo ? x.confirmarApagar : x.apagarTudo}</button>
+        ${htmlApagarTudo()}
       </div>`;
   }
 
@@ -631,9 +641,11 @@
       </section>
       <nav class="separadores" aria-label="${x.app}">
         <button type="button" data-vista="guia" aria-pressed="${vistaAtual === "guia"}">${x.tabGuia}</button>
+        <button type="button" data-vista="painel" aria-pressed="${vistaAtual === "painel"}">${x.tabPainel}</button>
         <button type="button" data-vista="metas" aria-pressed="${vistaAtual === "metas"}">${x.tabMetas}</button>
+        ${chat.disponivel ? `<button type="button" data-vista="chat" aria-pressed="${vistaAtual === "chat"}">${chat.tab()}</button>` : ""}
       </nav>
-      ${vistaAtual === "guia" ? htmlGuia() : htmlMetas()}
+      ${vistaAtual === "guia" ? htmlGuia() : vistaAtual === "painel" ? painel.html() : vistaAtual === "chat" ? chat.html() : htmlMetas()}
       <p class="aviso-final">${x.aviso}</p>`;
 
     document.getElementById("rodape").innerHTML = `
@@ -659,14 +671,39 @@
   function gravarValores() { guardar("valores", JSON.stringify(valores)); }
   function gravarDefs() { guardar("defs", JSON.stringify(defs)); }
 
+  function ligarApagarTudo() {
+    document.getElementById("btn-apagar-tudo").onclick = () => {
+      if (!confirmarApagarTudo) { confirmarApagarTudo = true; const y = window.scrollY; desenhar(); window.scrollTo(0, y); return; }
+      valores = {}; gravarValores(); confirmarApagarTudo = false;
+      consentimento = null; defs = { risco: "mto", sexo: "m", diabetes: false, altura: "" };
+      painel.apagar(); chat.apagar();
+      try { ["consentimento", "consentimento-v", "defs"].forEach((k) => localStorage.removeItem("omc-" + k)); } catch (e) { }
+      desenhar(); window.scrollTo(0, 0);
+    };
+  }
+  function irMetas(id) {
+    vistaAtual = "metas"; confirmarApagarTudo = false; history.replaceState(null, "", "#metas"); desenhar();
+    const el = id && vista.querySelector(`[data-m="${id}"]`);
+    window.scrollTo(0, el ? el.getBoundingClientRect().top + window.scrollY - 70 : 0);
+  }
+  const painel = criarPainel({
+    idioma: () => idioma, u, esc, num, dataTxt, hoje, dLocal, guardar, lerJson, media, regsPa, avaliarPa, segundaFeira, MARCADORES, avaliar, textoMeta,
+    defs: () => defs, mudarDefs: (o) => { Object.assign(defs, o); gravarDefs(); }, valores: () => valores, consentido: consentidoPainel, htmlConsent, ligarConsent, htmlApagarTudo, ligarApagarTudo, desenhar: () => desenhar(), irPara, irMetas
+  });
+  if (vistaAtual === "painel") painel.abrir(painel.daHash(location.hash));
+  const chat = criarChat({ idioma: () => idioma, esc, normalizar, indice: INDICE, guardar, ler, hoje, desenhar: () => desenhar(), aberto: () => vistaAtual === "chat" });
+
   function ligar() {
     vista.querySelectorAll("[data-vista]").forEach((b) => (b.onclick = () => {
       vistaAtual = b.dataset.vista; confirmarApagarTudo = false;
-      history.replaceState(null, "", vistaAtual === "metas" ? "#metas" : location.pathname + location.search);
+      history.replaceState(null, "", vistaAtual === "metas" ? "#metas" : vistaAtual === "painel" ? painel.hash() : location.pathname + location.search);
       desenhar(); window.scrollTo(0, 0);
     }));
 
+    if (vistaAtual === "painel") { painel.ligar(vista); return; }
+    if (vistaAtual === "chat") { chat.ligar(); return; }
     if (vistaAtual === "guia") {
+      vista.querySelector("[data-abrir-painel]").onclick = () => { painel.abrir("semaforo"); vistaAtual = "painel"; history.replaceState(null, "", "#painel"); desenhar(); window.scrollTo(0, 0); };
       const campo = document.getElementById("campo-pesquisa");
       let t;
       campo.oninput = (e) => { clearTimeout(t); t = setTimeout(() => { pesquisa = e.target.value; desenhar(true); }, 200); };
@@ -677,11 +714,11 @@
     }
 
     if (!consentimento) {
-      document.getElementById("btn-aceitar").onclick = () => { consentimento = hoje(); guardar("consentimento", consentimento); desenhar(); window.scrollTo(0, 0); };
+      ligarConsent();
       return;
     }
-    document.getElementById("sel-risco").onchange = (e) => { defs.risco = e.target.value; gravarDefs(); desenhar(); };
-    document.getElementById("sel-sexo").onchange = (e) => { defs.sexo = e.target.value; gravarDefs(); desenhar(); };
+    document.getElementById("sel-risco").onchange = (e) => { defs.risco = e.target.value; defs.okRisco = true; gravarDefs(); desenhar(); };
+    document.getElementById("sel-sexo").onchange = (e) => { defs.sexo = e.target.value; defs.okSexo = true; gravarDefs(); desenhar(); };
     document.getElementById("chk-diab").onchange = (e) => { defs.diabetes = e.target.checked; gravarDefs(); desenhar(); };
     document.getElementById("in-altura").onchange = (e) => { defs.altura = e.target.value; gravarDefs(); desenhar(); };
     vista.querySelectorAll("[data-guardar]").forEach((b) => (b.onclick = () => {
@@ -723,13 +760,7 @@
     }));
     vista.querySelectorAll("[data-ir]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); irPara(a.dataset.ir); }));
     document.getElementById("btn-imprimir").onclick = () => { vista.querySelectorAll("details.hist").forEach((d) => (d.open = true)); window.print(); };
-    document.getElementById("btn-apagar-tudo").onclick = () => {
-      if (!confirmarApagarTudo) { confirmarApagarTudo = true; desenhar(); return; }
-      valores = {}; gravarValores(); confirmarApagarTudo = false;
-      consentimento = null; defs = { risco: "mto", sexo: "m", diabetes: false, altura: "" };
-      try { localStorage.removeItem("omc-consentimento"); localStorage.removeItem("omc-defs"); } catch (e) { }
-      desenhar(); window.scrollTo(0, 0);
-    };
+    ligarApagarTudo();
   }
 
   document.getElementById("btn-tema").onclick = () => {
@@ -741,6 +772,7 @@
   window.addEventListener("hashchange", () => {
     if (location.hash === "#respirar") { if (!resp.aberto) abrirResp(); return; }
     if (location.hash === "#metas") { vistaAtual = "metas"; desenhar(); }
+    else if (painel.daHash(location.hash)) { painel.abrir(painel.daHash(location.hash)); vistaAtual = "painel"; desenhar(); }
     else if (location.hash && ARTIGOS.some((a) => a.id === location.hash.slice(1))) irPara(location.hash.slice(1));
   });
   desenhar();
